@@ -1,0 +1,42 @@
+name: Build examples
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        idf: ["release-v5.5", "v6.1"]
+        example:
+          - FreeRTOS/queue-isr
+          - FreeRTOS/semaphore-counter
+          - FreeRTOS/semaphore_binary
+          - FreeRTOS/task
+          - FreeRTOS/task-notification
+          - I2C/i2c-lm75
+          - JSON/json_parser
+          - UART/uart_basic
+          - WIFI/wifi-connect
+          - WIFI/wifi-connect-http-request
+          - WIFI/wifi-disconnection-error
+    name: ${{ matrix.example }} (${{ matrix.idf }})
+    container: espressif/idf:${{ matrix.idf }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build
+        shell: bash
+        run: |
+          . "$IDF_PATH/export.sh"
+          cd "${{ matrix.example }}"
+          rm -f sdkconfig sdkconfig.old
+          idf.py set-target esp32s2
+          idf.py build
