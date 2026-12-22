@@ -21,3 +21,13 @@ This example code Creative Commons Attribution 4.0 International License. When u
     Author: Fábio Souza
     This code is for teaching purposes only.
     No warranty of any kind is provided.
+
+## OpenWeather API key
+
+The HTTP request uses the OpenWeather API. Create your key at https://openweathermap.org/api and set it with:
+
+```bash
+idf.py menuconfig
+```
+
+Go to `Example Configuration` > `OpenWeather API key`. The key is saved in the local `sdkconfig` file, so do not commit that file.

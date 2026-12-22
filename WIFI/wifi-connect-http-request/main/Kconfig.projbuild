@@ -17,4 +17,11 @@ menu "Example Configuration"
         default 5
         help
             Set the Maximum retry to avoid station reconnecting to the AP unlimited when the AP is really inexistent.
+
+    config OPENWEATHER_API_KEY
+        string "OpenWeather API key"
+        default ""
+        help
+            API key used in the HTTP request. Create yours at https://openweathermap.org/api
+            Never commit your key to a public repository.
 endmenu

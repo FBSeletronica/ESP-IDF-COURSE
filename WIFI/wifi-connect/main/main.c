@@ -80,7 +80,7 @@ esp_err_t _http_event_handle(esp_http_client_event_t *evt)
 void http_client_request()
 {
     esp_http_client_config_t config = {
-    .url = "http://api.openweathermap.org/data/2.5/weather?q=Campinas,BR&APPID=2631b64b1f9374c56bd15a3c87c19574",
+    .url = "http://api.openweathermap.org/data/2.5/weather?q=Campinas,BR&APPID=" CONFIG_OPENWEATHER_API_KEY,
     .event_handler = _http_event_handle,
     };
     esp_http_client_handle_t client = esp_http_client_init(&config);
