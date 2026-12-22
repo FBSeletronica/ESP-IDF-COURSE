@@ -14,6 +14,7 @@
 * No warranty of any kind is provided.
 *******************************************************************************/
 #include <stdio.h>
+#include <stdlib.h>
 #include "freertos/FreeRTOS.h"
 #include "freertos/task.h"
 #include "driver/uart.h"
@@ -48,7 +49,8 @@ void app_main(void)
       .data_bits = UART_DATA_8_BITS,            // Data bits
       .parity = UART_PARITY_DISABLE,            // Disable parity
       .stop_bits = UART_STOP_BITS_1,            // Number of stop bits
-      .flow_ctrl = UART_HW_FLOWCTRL_DISABLE     // Disable flow control
+      .flow_ctrl = UART_HW_FLOWCTRL_DISABLE,    // Disable flow control
+      .source_clk = UART_SCLK_DEFAULT,          // Default clock
     };
   uart_param_config(UART_NUM_1, &uart_config1);                                         // Configure UART1 parameters
   uart_set_pin(UART_NUM_1, TXD1_PIN, RXD1_PIN, UART_PIN_NO_CHANGE, UART_PIN_NO_CHANGE); // Set UART1 pins(TX: IO10, RX: I011)
@@ -61,7 +63,7 @@ void app_main(void)
   for(int i = 0; i < 5; i++)                                  // Loop to send the message
   {
     ESP_LOGI(TAG, "sending: %s", message);                    // Print the message to the console
-    uart_write_bytes(UART_NUM_0, message, sizeof(message));   // Send the message to UART0
+    uart_write_bytes(UART_NUM_0, message, strlen(message));   // Send the message to UART0
     vTaskDelay(pdMS_TO_TICKS(1000));                            // Delay 1 second
   }
   
@@ -69,12 +71,12 @@ void app_main(void)
   
   while (1)
   {
-    int len = uart_read_bytes(UART_NUM_0, data, RX_BUF_SIZE, pdMS_TO_TICKS(20));  // Read data from UART0
-    if(len)   
+    int len = uart_read_bytes(UART_NUM_0, data, RX_BUF_SIZE - 1, pdMS_TO_TICKS(20));  // Read data from UART0 (keep 1 byte for the null character)
+    if(len > 0)   
     {
       data[len] = 0;                                    // Add the null character to the end of the string
       ESP_LOGI(TAG, "received: %s", data);              // Print the message to the console
-      uart_write_bytes(UART_NUM_1, data, sizeof(data)); // Send the message to UART1
+      uart_write_bytes(UART_NUM_1, data, len); // Send the message to UART1
     }
   }
 }
