@@ -39,14 +39,18 @@ void led_task(void *pvParameter);
 // Interrupt handler for button
 static void IRAM_ATTR gpio_isr_handler(void* arg)
 {
-    BaseType_t xHigherPriorityTaskWoken = pdTRUE;
+    BaseType_t xHigherPriorityTaskWoken = pdFALSE;
     
     if(BUTTON1_PIN == (uint32_t) arg)                   // Check if the interrupt is for button1
     {
         // Notify the task
         xSemaphoreGiveFromISR(xBinarySemaphore, &xHigherPriorityTaskWoken);   // Give the semaphore
     }
-    
+
+    if(xHigherPriorityTaskWoken == pdTRUE)              // Check if a higher priority task was unblocked
+    {
+        portYIELD_FROM_ISR();                           // Force context switch
+    }
 }
 
 void app_main(void)

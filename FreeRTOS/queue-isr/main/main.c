@@ -39,8 +39,8 @@ void ledTask(void *pvParameter);    // Task 2 function declaration
 static void IRAM_ATTR gpio_isr_handler(void *arg)
 {
     uint32_t gpio_num = (uint32_t) arg;                     //get the GPIO number
-    BaseType_t xHigherPriorityTaskWoken = pdTRUE;
-    xQueueSendFromISR(gpio_evt_queue , &gpio_num, NULL);    //send the GPIO number that generated the interrupt to the queue
+    BaseType_t xHigherPriorityTaskWoken = pdFALSE;
+    xQueueSendFromISR(gpio_evt_queue , &gpio_num, &xHigherPriorityTaskWoken);    //send the GPIO number that generated the interrupt to the queue
 
     if(xHigherPriorityTaskWoken == pdTRUE)                  //check if the interrupt raised the task priority
     {
