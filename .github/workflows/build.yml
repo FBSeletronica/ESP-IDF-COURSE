@@ -1,42 +1,65 @@
 name: Build examples
 
+# Pull request: compila só os exemplos alterados (ou todos, se .github/ mudar).
+# Manual (aba Actions > Run workflow): compila todos, ou só uma pasta.
 on:
-  push:
-    branches: [main]
   pull_request:
   workflow_dispatch:
+    inputs:
+      filtro:
+        description: "Pasta a compilar, ex.: I2C (vazio = todos)"
+        required: false
+        default: ""
 
 permissions:
   contents: read
 
+concurrency:
+  group: build-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
-  build:
+  listar:
     runs-on: ubuntu-latest
+    outputs:
+      exemplos: ${{ steps.lista.outputs.exemplos }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - id: lista
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+          FILTRO: ${{ inputs.filtro }}
+        run: |
+          lista=$(python3 .github/scripts/listar_exemplos.py ${BASE:+--base "$BASE"} --filtro="$FILTRO")
+          echo "exemplos=$lista" >> "$GITHUB_OUTPUT"
+          echo "$lista" | jq -r '"\(length) exemplos", (.[] | "- \(.pasta) (\(.chip))")' >> "$GITHUB_STEP_SUMMARY"
+
+  build:
+    needs: listar
+    if: needs.listar.outputs.exemplos != '[]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
     strategy:
       fail-fast: false
       matrix:
-        idf: ["release-v5.5", "v6.1"]
-        example:
-          - FreeRTOS/queue-isr
-          - FreeRTOS/semaphore-counter
-          - FreeRTOS/semaphore_binary
-          - FreeRTOS/task
-          - FreeRTOS/task-notification
-          - I2C/i2c-lm75
-          - JSON/json_parser
-          - UART/uart_basic
-          - WIFI/wifi-connect
-          - WIFI/wifi-connect-http-request
-          - WIFI/wifi-disconnection-error
-    name: ${{ matrix.example }} (${{ matrix.idf }})
+        idf: ["v6.1", "release-v5.5"]
+        exemplo: ${{ fromJSON(needs.listar.outputs.exemplos) }}
+    name: ${{ matrix.exemplo.pasta }} (${{ matrix.idf }}, ${{ matrix.exemplo.chip }})
     container: espressif/idf:${{ matrix.idf }}
     steps:
       - uses: actions/checkout@v4
       - name: Build
         shell: bash
+        env:
+          PASTA: ${{ matrix.exemplo.pasta }}
+          CHIP: ${{ matrix.exemplo.chip }}
         run: |
           . "$IDF_PATH/export.sh"
-          cd "${{ matrix.example }}"
-          rm -f sdkconfig sdkconfig.old
-          idf.py set-target esp32s2
+          cd "$PASTA"
+          # Com sdkconfig no repositório, compila como o aluno recebe o projeto
+          if [ ! -f sdkconfig ]; then
+            idf.py set-target "$CHIP"
+          fi
           idf.py build
