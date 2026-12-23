@@ -38,7 +38,7 @@ void app_main(void)
     xTaskCreate(
         vTaskBlink,                 //function with the code of the task
         "TaskBlink",                //Task name
-        2048,                       //stack size
+        4096,                       //stack size
         NULL,                       //task parameters
         1,                          //task priority
         &xTaskBlinkHandle            //task handle
@@ -46,7 +46,7 @@ void app_main(void)
 
     int i = 0;                                       //counter variable
     while(1){
-        ESP_LOGI(TAG,"Task Main - Counter: %d",i);  //log message
+        ESP_LOGI(TAG,"Task Main - Counter: %d",i++);  //log message
         vTaskDelay(pdMS_TO_TICKS(1000));            //delay of 1 second
     }
 }

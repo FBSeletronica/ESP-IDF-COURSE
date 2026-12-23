@@ -36,11 +36,16 @@ void vTask1(void *pvParameters);
 
 static void IRAM_ATTR gpio_isr_handler(void* arg)
 {
-    BaseType_t xHigherPriorityTaskWoken = pdTRUE;   //Variable to check if the task's notification will unblock a task of higher priority
+    BaseType_t xHigherPriorityTaskWoken = pdFALSE;   //Variable to check if the task's notification will unblock a task of higher priority
 
     if(BUTTON1_PIN == (uint32_t) arg)            //Check if the interrupt is for button1
     {
         xTaskNotifyFromISR(xTask1Handle, 1, eSetValueWithOverwrite, &xHigherPriorityTaskWoken); //Notify task1
+    }
+
+    if(xHigherPriorityTaskWoken == pdTRUE)              // Check if a higher priority task was unblocked
+    {
+        portYIELD_FROM_ISR();                           // Force context switch
     }
 }
 

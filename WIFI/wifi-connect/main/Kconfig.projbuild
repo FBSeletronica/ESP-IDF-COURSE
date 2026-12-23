@@ -1,0 +1,9 @@
+menu "Example Configuration"
+
+    config OPENWEATHER_API_KEY
+        string "OpenWeather API key"
+        default ""
+        help
+            API key used in the HTTP request. Create yours at https://openweathermap.org/api
+            Never commit your key to a public repository.
+endmenu

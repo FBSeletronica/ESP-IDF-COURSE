@@ -35,7 +35,7 @@
 #include "http_client.h"
 #include "json_parser.h"
 
-#define HTTP_URL "http://api.openweathermap.org/data/2.5/weather?q=Campinas,BR&APPID=2631b64b1f9374c56bd15a3c87c19574"
+#define HTTP_URL "http://api.openweathermap.org/data/2.5/weather?q=Campinas,BR&APPID=" CONFIG_OPENWEATHER_API_KEY
 #define BUFFER_SIZE (1024)
 
 //tag for logging

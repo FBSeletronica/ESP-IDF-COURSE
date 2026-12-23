@@ -57,25 +57,22 @@ void app_main()
         i2c_cmd_handle_t cmd = i2c_cmd_link_create();                                //create i2c command link
         i2c_master_start(cmd);                                                       //start i2c communication
         i2c_master_write_byte(cmd, (LM75_ADDRESS << 1) | I2C_MASTER_READ, true);    //send address of LM75A with read bit
-        i2c_master_read(cmd, (uint8_t *)&raw_temp, 2, I2C_MASTER_ACK);               //read 2 bytes from LM75A
+        i2c_master_read(cmd, raw_temp, 2, I2C_MASTER_LAST_NACK);                     //read 2 bytes from LM75A (NACK on the last one)
         i2c_master_stop(cmd);                                                        //stop i2c communication
-        i2c_master_cmd_begin(I2C_MASTER_NUM, cmd, 1000 / portTICK_PERIOD_MS);        //execute i2c command
+        esp_err_t err = i2c_master_cmd_begin(I2C_MASTER_NUM, cmd, pdMS_TO_TICKS(1000));  //execute i2c command
         i2c_cmd_link_delete(cmd);                                                    //delete i2c command link
         
 
-        //check if temperature is negative
-        bool isNeg = false;
-        if (raw_temp[0] & 0x80)                 //check if MSB is 1
+        if (err != ESP_OK)
         {
-            isNeg = true;                       //set isNeg to true
-            raw_temp[0] = raw_temp[0] & 0x7f;   //set MSB to 0
+            ESP_LOGE(tag, "Read failed: %s", esp_err_to_name(err));     //sensor did not answer
+            vTaskDelay(pdMS_TO_TICKS(1000));                            //delay 1 second
+            continue;
         }
 
-        //calculate temperature
-        int8_t data = (raw_temp[0]<<1)|(raw_temp[1]>>7);            //combine 2 bytes of data into 1 byte 
-        float temperature = (data*0.5);                             //calculate temperature in celsius 
-
-        if(isNeg) temperature *= (-1);                           //if temperature is negative, multiply by -1
+        //the temperature is a 9-bit two's complement value, left aligned in 16 bits (0.5 C per bit)
+        int16_t raw = (int16_t)(((raw_temp[0] << 8) | raw_temp[1]) & 0xFF80);   //discard the 7 unused bits
+        float temperature = (raw / 128) * 0.5f;                                 //calculate temperature in celsius
 
         ESP_LOGI(tag, "Temperature: %.1f", temperature);    //logging
         vTaskDelay(1000 / portTICK_PERIOD_MS);              //delay 1 second
