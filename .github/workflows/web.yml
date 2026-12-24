@@ -1,0 +1,36 @@
+name: Build web page
+
+# Builds the web page of the RESTful_API example when it changes.
+on:
+  push:
+    paths:
+      - "RESTful_API/front/**"
+      - ".github/workflows/web.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        node: [16, 22]
+    name: Node.js ${{ matrix.node }}
+    defaults:
+      run:
+        working-directory: RESTful_API/front/web-demo
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+      - run: npm install
+      - name: Build
+        # Vue CLI 3 uses an old OpenSSL algorithm, blocked since Node.js 17
+        run: |
+          if [ ${{ matrix.node }} -ge 17 ]; then export NODE_OPTIONS=--openssl-legacy-provider; fi
+          npm run build
