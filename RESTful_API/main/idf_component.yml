@@ -6,3 +6,8 @@ dependencies:
     version: ">=5.0"
   protocol_examples_common:
     path: ${IDF_PATH}/examples/common_components/protocol_examples_common
+  # Used only with ESP-IDF 6 or newer. In 5.x, cJSON is already part of ESP-IDF.
+  espressif/cjson:
+    version: "^1.7.19"
+    rules:
+      - if: "idf_version >=6.0"

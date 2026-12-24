@@ -1,5 +1,19 @@
 ## Bluetooth LE GATT Server Example 
 
+**Board:** ESP32 or another chip with Bluetooth LE, such as ESP32-C3, ESP32-C6 or ESP32-S3. It does not run on the Franzininho WiFi LAB01 (ESP32-S2).  
+**ESP-IDF:** builds with 6.1 and 5.5
+
+### How to use
+
+1. Run `idf.py set-target esp32` (or the chip of your board).
+2. Run `idf.py build flash monitor`.
+
+Using another board? See [Using Another Board](../../README.md#using-another-board).
+
+When switching ESP-IDF versions, delete the `build` folder and the `sdkconfig` and `dependencies.lock` files before building. The board settings are restored from `sdkconfig.defaults`.
+
+### About
+
 This example demonstrates how to create a GATT server using NimBLE stack
 on ESP32. It includes GAP service initialization, GATT server setup, and
 heart rate service implementation. The server advertises itself and allows

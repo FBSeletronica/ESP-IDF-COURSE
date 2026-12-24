@@ -3,6 +3,20 @@
 
 # GDBstub example
 
+**Board:** Franzininho WiFi LAB01 (ESP32-S2)  
+**ESP-IDF:** builds with 6.1 and 5.5
+
+### How to use
+
+1. The logs use UART0 (TX on GPIO43, RX on GPIO44). Connect a USB-to-serial converter to these pins.
+2. Run `idf.py build flash monitor`.
+
+Using another board? See [Using Another Board](../../README.md#using-another-board).
+
+When switching ESP-IDF versions, delete the `build` folder and the `sdkconfig` and `dependencies.lock` files before building. The board settings are restored from `sdkconfig.defaults`.
+
+### About
+
 This example shows how to use gdbstub and it's functionality at runtime to debug an application with GDB.
 With the gdbstub component it is possible to run GDB from IDF Monitor by pressing Ctrl+C and debug
 the application using GDB. It is also possible to read/modify memory values, interrupt and continue

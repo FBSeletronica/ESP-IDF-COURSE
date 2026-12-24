@@ -44,7 +44,7 @@ void app_main(void)
     ssd1306_clear_screen(ssd1306_dev, 0x00);
 
     char data_str[10] = {0};
-    u_int8_t i = 0;
+    uint8_t i = 0;
 
     while(1)
     {
