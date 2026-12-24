@@ -3,6 +3,9 @@
 
 # ULP ADC Example
 
+**Board:** any ESP32 or ESP32-S3 board. It does not run on the Franzininho WiFi LAB01 (ESP32-S2).  
+**ESP-IDF:** builds with 6.1 and 5.5
+
 This example demonstrates how to use the ULP coprocessor to poll ADC in deep sleep.
 
 ULP program periodically measures the input voltage on ADC_CHANNEL_6 (GPIO34 on ESP32, GPIO7 on ESP32-S3). The voltage is compared to two thresholds. If the voltage is less than the low threshold, or higher than the high threshold, ULP wakes up the system.

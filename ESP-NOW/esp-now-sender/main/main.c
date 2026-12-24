@@ -37,18 +37,18 @@
 uint8_t receiver_mac[6] = {0x34,0xB4,0x72,0x6B,0xD4,0xB2};  //change this to the MAC address of your receiver
 
 //callback function to check if the message was sent
-void espnow_send_cb(const uint8_t *mac_addr, esp_now_send_status_t status)
+void espnow_send_cb(const esp_now_send_info_t *tx_info, esp_now_send_status_t status)
 {
     char msg_buffer[50];
 
     if(status == ESP_NOW_SEND_SUCCESS)
     {
-        sprintf(msg_buffer, "Message sent to " MACSTR, MAC2STR(mac_addr));
+        sprintf(msg_buffer, "Message sent to " MACSTR, MAC2STR(tx_info->des_addr));
         ESP_LOGI(TAG, "%s", msg_buffer);
     }
     else
     {
-        sprintf(msg_buffer, "Error sending the message to " MACSTR, MAC2STR(mac_addr));
+        sprintf(msg_buffer, "Error sending the message to " MACSTR, MAC2STR(tx_info->des_addr));
         ESP_LOGE(TAG, "%s", msg_buffer);
     }
 }

@@ -1,5 +1,19 @@
 # I2S streaming example
 
+**Board:** Franzininho WiFi LAB01 (ESP32-S2)  
+**ESP-IDF:** builds with 6.1 and 5.5
+
+### How to use
+
+1. Set the Wi-Fi network and the IP address of your computer in `main/main.c`.
+2. Run `idf.py build flash monitor`.
+
+Using another board? See [Using Another Board](../../README.md#using-another-board).
+
+When switching ESP-IDF versions, delete the `build` folder and the `sdkconfig` and `dependencies.lock` files before building. The board settings are restored from `sdkconfig.defaults`.
+
+### About
+
 This example shows how to read the INMP441 I2S microphone and send the audio stream by UDP Socket.
 The INMP441 is a high performance, low power, digital output, omnidirectional MEMS microphone with bottom port.
 

@@ -22,6 +22,7 @@
 
 //ESP32 includes
 #include "driver/ledc.h"
+#include "driver/gpio.h"
 
 //main task
 void app_main(void)

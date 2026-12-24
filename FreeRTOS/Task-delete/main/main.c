@@ -104,7 +104,7 @@ void vTaskCounter(void *pvParameters )
                 1,                          //task priority
                 &xTaskBlinkHandle            //task handle
                 );
-            `
+
             vTaskDelete(xTaskCounterHandle);              //delete the task
         }
 
