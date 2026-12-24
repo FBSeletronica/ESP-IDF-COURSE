@@ -16,9 +16,11 @@
 void app_main(void)
 {
     printf("Hello world!\n");
-    int valor =10;
+    int value = 10;
+    volatile int divisor = 0;       // volatile: the compiler cannot detect the division by zero
 
-    valor /=0;
+    value /= divisor;               // Error on purpose, to show the panic handler
+    printf("Value: %d\n", value);
     
 
     /* Print chip information */

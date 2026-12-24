@@ -3,6 +3,20 @@
 
 # HTTP Restful API Server Example
 
+**Board:** Franzininho WiFi LAB01 (ESP32-S2)  
+**ESP-IDF:** builds with 6.1 and 5.5
+
+### How to use
+
+1. Run `idf.py menuconfig` and set the network in *Example Connection Configuration*.
+2. Run `idf.py build flash monitor`.
+
+Using another board? See [Using Another Board](../README.md#using-another-board).
+
+When switching ESP-IDF versions, delete the `build` folder and the `sdkconfig` and `dependencies.lock` files before building. The board settings are restored from `sdkconfig.defaults`.
+
+### About
+
 (See the README.md file in the upper level 'examples' directory for more information about examples.)
 
 ## Overview
