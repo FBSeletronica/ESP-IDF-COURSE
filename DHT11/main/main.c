@@ -5,7 +5,7 @@
 * Components Repositories: 
     dht11: https://github.com/UncleRus/esp-idf-lib
     SSD1306: https://github.com/nopnop2002/esp-idf-ssd1306
-* This code is part of the course "Programe o ESP32 com ESP-IDF 5" by Fábio Souza
+* This code is part of the course "Academia ESP32 Profissional" by Fábio Souza
 * The course is available on https://cursos.embarcados.com.br
 *
 * This example code Creative Commons Attribution 4.0 International License.
