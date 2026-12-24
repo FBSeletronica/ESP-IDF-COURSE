@@ -1,7 +1,7 @@
 /******************************************************************************
 * UART Basic
 * This example shows how to configure UART(0 and 1) periferic to send and receive data.
-* This code is part of the course "Aprenda programar o ESP32 com ESP-IDF" by Fábio Souza
+* This code is part of the course "Academia ESP32 Profissional" by Fábio Souza
 * The course is available on https://cursos.embarcados.com.br
 *
 * This example code Creative Commons Attribution 4.0 International License.

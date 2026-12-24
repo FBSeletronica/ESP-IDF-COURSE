@@ -3,7 +3,7 @@
 * This example shows how to use the NVS (Non-Volatile Storage) API to read and
 * write values to the NVS in a custom partition.
 
-* This code is part of the course "Programe o ESP32 com ESP-IDF 5" by Fábio Souza
+* This code is part of the course "Academia ESP32 Profissional" by Fábio Souza
 * The course is available on https://cursos.embarcados.com.br
 *
 * This example code Creative Commons Attribution 4.0 International License.

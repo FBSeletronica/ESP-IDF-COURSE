@@ -2,7 +2,7 @@
 * Flash Partition tables default and Custom
 * This example shows how to configure the flash partition table.
 * First we will use the default partition table, and then we will create a custom partition table.
-* This code is part of the course "Programe o ESP32 com ESP-IDF 5" by Fábio Souza
+* This code is part of the course "Academia ESP32 Profissional" by Fábio Souza
 * The course is available on https://cursos.embarcados.com.br
 *
 * This example code Creative Commons Attribution 4.0 International License.

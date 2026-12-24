@@ -3,7 +3,7 @@
 * 
 *  This example shows how to implement a Real-Time Clock (RTC) using the ESP32.
 *  The ESP Timer (High Resolution Timer) is used to ensure accurate time tracking.
-*  This code is part of the course "Programe o ESP32 com ESP-IDF 5" by Fábio Souza
+*  This code is part of the course "Academia ESP32 Profissional" by Fábio Souza
 *  The course is available on https://cursos.embarcados.com.br
 * 
 *  This example code is licensed under the Creative Commons Attribution 4.0 International License.
