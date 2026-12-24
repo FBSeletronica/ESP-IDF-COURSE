@@ -97,7 +97,7 @@ cd path_to_this_example/front/web-demo
 npm install
 npm run build
 ```
-> **_NOTE:_** This example needs `nodejs` version `v10.19.0`
+> **_NOTE:_** The page builds with Node.js 16 and 22. With Node.js 17 or newer, run `export NODE_OPTIONS=--openssl-legacy-provider` before `npm run build` (in PowerShell, `$env:NODE_OPTIONS="--openssl-legacy-provider"`).
 
 After a while, you will see a `dist` directory which contains all the website files (e.g. html, js, css, images).
 
