@@ -5,6 +5,7 @@ Usage:
   list_examples.py               all examples
   list_examples.py --base REF    only the examples changed since REF
   list_examples.py --filter I2C  only the paths starting with I2C
+  list_examples.py --target X    build for chip X instead of the chip of each example
 """
 import argparse
 import json
@@ -41,6 +42,7 @@ def get_target(folder, tracked):
 parser = argparse.ArgumentParser()
 parser.add_argument("--base")
 parser.add_argument("--filter", default="")
+parser.add_argument("--target", default="", help="use this chip for all examples")
 options = parser.parse_args()
 
 tracked = set(git("-c", "core.quotePath=false", "ls-files"))
@@ -59,4 +61,4 @@ if options.base:
         folders = [d for d in folders if any(f.startswith(d + "/") for f in changed)]
 
 folders = [d for d in folders if d.startswith(options.filter)]
-print(json.dumps([{"path": d, "target": get_target(d, tracked)} for d in folders]))
+print(json.dumps([{"path": d, "target": options.target or get_target(d, tracked)} for d in folders]))
