@@ -58,7 +58,7 @@ void app_main(void)
         ESP_LOGI(TAG, "log -> USB");
         vTaskDelay(1000 / portTICK_PERIOD_MS);
         fprintf(stdout, "example: print -> stdout\n");
-        vTaskDelay(1000 / portTICK_PEwRIOD_MS);
+        vTaskDelay(1000 / portTICK_PERIOD_MS);
         fprintf(stderr, "example: print -> stderr\n");
         vTaskDelay(1000 / portTICK_PERIOD_MS);
         esp_tusb_deinit_console(TINYUSB_CDC_ACM_0); // log to uart

@@ -1,4 +1,19 @@
 # esp-idf-st7789
+
+**Board:** Franzininho WiFi LAB01 (ESP32-S2)  
+**ESP-IDF:** builds with 6.1 and 5.5
+
+### How to use
+
+1. Connect the display: MOSI on GPIO35, SCLK on GPIO36, DC on GPIO5, RESET on GPIO4, and backlight on GPIO33. To use other pins, run `idf.py menuconfig`.
+2. Run `idf.py build flash monitor`.
+
+Using another board? See [Using Another Board](../README.md#using-another-board).
+
+When switching ESP-IDF versions, delete the `build` folder and the `sdkconfig` and `dependencies.lock` files before building. The board settings are restored from `sdkconfig.defaults`.
+
+### About
+
 ST7789 Driver for esp-idf
 
 The demo video by Dmitry Andreev.   

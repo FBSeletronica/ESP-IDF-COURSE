@@ -3,6 +3,21 @@
 
 # TinyUSB Human Interface Device Example
 
+**Board:** Franzininho WiFi LAB01 (ESP32-S2)  
+**ESP-IDF:** builds with 6.1 and 5.5
+
+### How to use
+
+1. The buttons are defined in `main/tusb_hid_example_main.c` (GPIO2 to GPIO7).
+2. Run `idf.py build flash monitor`. The first build downloads the TinyUSB component and needs an internet connection.
+3. The example takes over the native USB port, so the logs use UART0 (TX on GPIO43, RX on GPIO44). To flash again, put the board in download mode: hold BOOT, press RESET, and release BOOT.
+
+Using another board? See [Using Another Board](../../README.md#using-another-board).
+
+When switching ESP-IDF versions, delete the `build` folder and the `sdkconfig` and `dependencies.lock` files before building. The board settings are restored from `sdkconfig.defaults`.
+
+### About
+
 (See the README.md file in the upper level 'examples' directory for more information about examples.)
 
 Human interface devices (HID) are one of the most common USB devices, it is implemented in various devices such as keyboards, mice, game controllers, sensors and alphanumeric display devices.
