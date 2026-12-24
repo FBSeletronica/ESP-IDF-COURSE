@@ -44,7 +44,7 @@ void app_main(void)
 
     esp_timer_handle_t timer1;
     ESP_ERROR_CHECK(esp_timer_create(&timer_args, &timer1));
-    ESP_ERROR_CHECK(esp_timer_start_periodic(timer1, 1)); // 100 us
+    ESP_ERROR_CHECK(esp_timer_start_periodic(timer1, 100)); // 100 us
 
     vTaskDelay(1000 / portTICK_PERIOD_MS);
 

@@ -13,9 +13,9 @@ When switching ESP-IDF versions, delete the `build` folder and the `sdkconfig` a
 
 ### About
 
-This example shows how to create, start, stop and delete a periodic timer with the `esp_timer` API. The callback toggles the LED on GPIO14, and the timer is deleted after 1 second.
+This example shows how to create, start, stop and delete a periodic timer with the `esp_timer` API. The callback toggles the LED on GPIO14 every 100 µs, and the timer is deleted after 1 second.
 
-The LED changes too fast to be seen blinking. Use an oscilloscope or a logic analyzer on GPIO14 to see the signal.
+The LED changes too fast to be seen blinking. Use an oscilloscope or a logic analyzer on GPIO14 to see the signal: a square wave of about 5 kHz.
 
 This code is part of the course "Academia ESP32 Profissional" by Fábio Souza
 The course is available on https://cursos.embarcados.com.br/cursos/academia-esp32-profissional/
