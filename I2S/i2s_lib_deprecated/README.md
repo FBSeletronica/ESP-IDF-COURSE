@@ -1,5 +1,19 @@
-
 # I2S example - old version of I2S driver
+
+**Board:** Franzininho WiFi LAB01 (ESP32-S2)  
+**ESP-IDF:** 5.5 only. It does not build with 6.x
+
+> [!WARNING]
+> This example uses the legacy I2S driver (`driver/i2s.h`), which was removed in ESP-IDF 6. It is kept as a reference for older projects. For new projects, use [i2s_mic_inmp441_read](../i2s_mic_inmp441_read), which reads the same microphone with the current driver (`driver/i2s_std.h`) and builds with 6.1 and 5.5.
+
+### How to use
+
+1. Connect the INMP441: SCK to GPIO34, WS to GPIO35 and SD to GPIO33.
+2. With ESP-IDF 5.5, run `idf.py build flash monitor`.
+
+Using another board? See [Using Another Board](../../README.md#using-another-board).
+
+### About
 
 This example shows how to read the INMP441 I2S microphone and send the data to the serial port.
 The INMP441 is a high performance, low power, digital output, omnidirectional MEMS microphone with bottom port.
