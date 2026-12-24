@@ -34,7 +34,7 @@ static bool timer_active = false;
 
 // Forward declarations
 static esp_err_t s_init(void);
-static bool IRAM_ATTR s_timer_cb(gptimer_handle_t timer, const gptimer_alarm_event_data_t *edata, void *user_data);
+static bool s_timer_cb(gptimer_handle_t timer, const gptimer_alarm_event_data_t *edata, void *user_data);
 static void led_control_task(void *arg);
 
 // Main application entry point

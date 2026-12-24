@@ -89,8 +89,8 @@ void app_main(void)
 
     int i = 0;                                       //counter variable
     while(1){
-        char stats [40*6];                      //40b per task
-        vTaskGetRunTimeStats(&stats);           //get stats
+        char stats [40*10];                     //40b per task
+        vTaskGetRunTimeStats(stats);            //get stats
         ESP_LOGI(__func__,"\n%s",stats);       //log
         vTaskDelay(pdMS_TO_TICKS(5000));         
         //ESP_LOGI(TAG1,"Counter: %d",i++);  //log message

@@ -46,13 +46,13 @@ void app_main(void)
     //-------------ADC1 Config---------------//
     adc_oneshot_chan_cfg_t config = {                                                   // ADC1 config
         .bitwidth = ADC_BITWIDTH_DEFAULT,                                               // ADC1 bitwidth (default)
-        .atten = ADC_ATTEN_DB_11,                                                       // ADC1 attenuation)
+        .atten = ADC_ATTEN_DB_12,                                                       // ADC1 attenuation)
     };
     ESP_ERROR_CHECK(adc_oneshot_config_channel(adc1_handle, ADC_CHANNEL_0, &config));   // ADC1 Config
 
     //-------------ADC1 Calibration Init---------------//
     adc_cali_handle_t adc1_cali_chan0_handle = NULL;    // ADC1 Calibration handle
-    bool do_calibration1_chan0 = example_adc_calibration_init(ADC_UNIT_1, ADC_CHANNEL_0, ADC_ATTEN_DB_11, &adc1_cali_chan0_handle); // ADC1 Calibration Init
+    bool do_calibration1_chan0 = example_adc_calibration_init(ADC_UNIT_1, ADC_CHANNEL_0, ADC_ATTEN_DB_12, &adc1_cali_chan0_handle); // ADC1 Calibration Init
 
     while (1)
     {

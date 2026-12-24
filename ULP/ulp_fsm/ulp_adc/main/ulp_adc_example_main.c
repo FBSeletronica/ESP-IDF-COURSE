@@ -15,6 +15,7 @@
 #include <stdio.h>
 #include <inttypes.h>
 #include "esp_sleep.h"
+#include "driver/rtc_io.h"
 #include "ulp.h"
 #include "ulp_adc.h"
 #include "ulp_main.h"

@@ -20,6 +20,7 @@
 #include "freertos/task.h"
 //ESP32 includes
 #include "driver/ledc.h"
+#include "driver/gpio.h"
 
 
 void app_main(void) // Main
