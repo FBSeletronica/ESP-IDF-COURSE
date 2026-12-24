@@ -1,6 +1,24 @@
-## DAC(Digital to Analog Converter) oneshot example
+## DAC (Digital to Analog Converter) - One-Shot
 
-This example shows how to configure and use DAC peripheral.
+**Board:** Franzininho WiFi LAB01 (ESP32-S2)  
+**ESP-IDF:** builds with 6.1 and 5.5
+
+> [!NOTE]
+> Only the ESP32 and the ESP32-S2 have a DAC. In the ESP32, channel 0 is GPIO25.
+
+### How to use
+
+1. Run `idf.py build flash monitor`.
+2. Connect an oscilloscope to GPIO17 (DAC channel 0) to see the signal.
+
+Using another board? See [Using Another Board](../../README.md#using-another-board).
+
+When switching ESP-IDF versions, delete the `build` folder and the `sdkconfig` and `dependencies.lock` files before building. The board settings are restored from `sdkconfig.defaults`.
+
+### About
+
+This example shows how to configure and use the DAC in one-shot mode. The output goes from 0 to the maximum and back, creating a triangle wave.
+
 This code is part of the course "Academia ESP32 Profissional" by Fábio Souza
 The course is available on https://cursos.embarcados.com.br/cursos/academia-esp32-profissional/
 

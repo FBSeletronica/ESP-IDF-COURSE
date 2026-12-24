@@ -1,6 +1,3 @@
-| Supported Targets | ESP32-P4 | ESP32-S2 | ESP32-S3 |
-| ----------------- | -------- | -------- | -------- |
-
 # TinyUSB Human Interface Device Example
 
 **Board:** Franzininho WiFi LAB01 (ESP32-S2)  
@@ -18,11 +15,9 @@ When switching ESP-IDF versions, delete the `build` folder and the `sdkconfig` a
 
 ### About
 
-(See the README.md file in the upper level 'examples' directory for more information about examples.)
-
 Human interface devices (HID) are one of the most common USB devices, it is implemented in various devices such as keyboards, mice, game controllers, sensors and alphanumeric display devices.
 In this example, we implement USB keyboard and mouse.
-Upon connection to USB host (PC), the example application will sent 'key a/A pressed & released' events and move mouse in a square trajectory. To send these HID reports again, press the BOOT button, that is present on most ESP development boards (GPIO0).
+Upon connection to a USB host (PC), the board is recognized as a keyboard. Each button sends a key: arrow up (GPIO7), arrow down (GPIO4), arrow left (GPIO6), arrow right (GPIO5), A (GPIO2) and B (GPIO3).
 
 As a USB stack, a TinyUSB component is used.
 
@@ -36,9 +31,9 @@ Any ESP board that have USB-OTG supported.
 
 _Note:_ In case your board doesn't have micro-USB connector connected to USB-OTG peripheral, you may have to DIY a cable and connect **D+** and **D-** to the pins listed below.
 
-See common pin assignments for USB Device examples from [upper level](../../README.md#common-pin-assignments).
+On the ESP32-S2, **D-** is GPIO19 and **D+** is GPIO20. The Franzininho WiFi LAB01 already has these pins connected to its USB port.
 
-Boot signal (GPIO0) is used to send HID reports to USB host.
+The buttons on GPIO2 to GPIO7 are used to send HID reports to the USB host.
 
 ### Build and Flash
 
@@ -48,11 +43,7 @@ Build the project and flash it to the board, then run monitor tool to view seria
 idf.py -p PORT flash monitor
 ```
 
-(Replace PORT with the name of the serial port to use.)
-
-(To exit the serial monitor, type ``Ctrl-]``.)
-
-See the Getting Started Guide for full steps to configure and use ESP-IDF to build projects.
+Replace PORT with the name of the serial port. To exit the monitor, type `Ctrl-]`.
 
 ## Example Output
 

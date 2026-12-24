@@ -1,6 +1,24 @@
 ## DAC - Cosine Wave
 
-This example shows how to configure and use DAC peripheral with a cosine wave feature.
+**Board:** Franzininho WiFi LAB01 (ESP32-S2)  
+**ESP-IDF:** builds with 6.1 and 5.5
+
+> [!NOTE]
+> Only the ESP32 and the ESP32-S2 have a DAC. In the ESP32, channel 0 is GPIO25.
+
+### How to use
+
+1. Run `idf.py build flash monitor`.
+2. Connect an oscilloscope to GPIO17 (DAC channel 0) to see the signal.
+
+Using another board? See [Using Another Board](../../README.md#using-another-board).
+
+When switching ESP-IDF versions, delete the `build` folder and the `sdkconfig` and `dependencies.lock` files before building. The board settings are restored from `sdkconfig.defaults`.
+
+### About
+
+This example shows how to use the cosine wave generator of the DAC. The signal has a frequency of about 1 kHz and does not use the CPU after it starts.
+
 This code is part of the course "Academia ESP32 Profissional" by Fábio Souza
 The course is available on https://cursos.embarcados.com.br/cursos/academia-esp32-profissional/
 

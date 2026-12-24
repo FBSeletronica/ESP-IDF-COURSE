@@ -1,5 +1,21 @@
-##  I2C Scan
-This example shows how to use the I2C peripheral to scan for I2C devices.
+## I2C Scan
+
+**Board:** Franzininho WiFi LAB01 (ESP32-S2)  
+**ESP-IDF:** builds with 6.1 and 5.5
+
+### How to use
+
+1. Connect one or more I2C devices to GPIO8 (SDA) and GPIO9 (SCL).
+2. Run `idf.py build flash monitor`.
+
+Using another board? See [Using Another Board](../../README.md#using-another-board).
+
+When switching ESP-IDF versions, delete the `build` folder and the `sdkconfig` and `dependencies.lock` files before building. The board settings are restored from `sdkconfig.defaults`.
+
+### About
+
+This example shows how to use the I2C peripheral to scan for I2C devices. The address of each device found is printed on the console.
+
 This code is part of the course "Academia ESP32 Profissional" by Fábio Souza
 The course is available on https://cursos.embarcados.com.br/cursos/academia-esp32-profissional/
 

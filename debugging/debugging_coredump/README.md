@@ -1,4 +1,4 @@
-# Debugging IDF tools
+# Core Dump
 
 **Board:** Franzininho WiFi LAB01 (ESP32-S2)  
 **ESP-IDF:** builds with 6.1 and 5.5
@@ -13,6 +13,13 @@ Using another board? See [Using Another Board](../../README.md#using-another-boa
 When switching ESP-IDF versions, delete the `build` folder and the `sdkconfig` and `dependencies.lock` files before building. The board settings are restored from `sdkconfig.defaults`.
 
 ### About
+
+This example shows how to use the core dump to find the cause of a crash. The code creates a task with a stack that is too small **on purpose**, so the program crashes. Other failures are in the code, commented out: null pointer, division by zero, double free and a task that blocks the CPU. Enable one at a time.
+
+After the crash, read the core dump with:
+
+- `idf.py coredump-info`: shows a summary with the state of the tasks.
+- `idf.py coredump-debug`: opens the core dump in GDB.
 
 This code is part of the course "Academia ESP32 Profissional" by Fábio Souza
 The course is available on https://cursos.embarcados.com.br/cursos/academia-esp32-profissional/

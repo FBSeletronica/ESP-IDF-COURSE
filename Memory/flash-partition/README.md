@@ -1,18 +1,21 @@
-## Flash Partition tables default and Custom
+## Flash Partition Tables: Default and Custom
 
-This example shows how to configure the flash partition table.
-First we will use the default partition table, and then we will create a custom partition table.
-This code is part of the course "Academia ESP32 Profissional" by Fábio Souza
-The course is available on https://cursos.embarcados.com.br/cursos/academia-esp32-profissional/
+**Board:** any ESP32 board  
+**ESP-IDF:** builds with 6.1 and 5.5
 
-This example code Creative Commons Attribution 4.0 International License.
-When using the code, you must keep the above copyright notice,
-this list of conditions and the following disclaimer in the source code.
-(http://creativecommons.org/licenses/by/4.0/)
+### How to use
 
-- Author: Fábio Souza
-- This code is for teaching purposes only.
-- No warranty of any kind is provided.
+1. Run `idf.py build flash monitor`.
+
+Using another board? See [Using Another Board](../../README.md#using-another-board).
+
+When switching ESP-IDF versions, delete the `build` folder and the `sdkconfig` and `dependencies.lock` files before building. The board settings are restored from `sdkconfig.defaults`.
+
+### About
+
+This example shows how to configure the flash partition table and how to find the partitions in the code. The custom table is in `partitions_example.csv` and has two FAT partitions, `storage1` and `storage2`.
+
+The table is selected in `sdkconfig.defaults`. To go back to the default table, run `idf.py menuconfig` and open *Partition Table*.
 
 This code is part of the course "Academia ESP32 Profissional" by Fábio Souza
 The course is available on https://cursos.embarcados.com.br/cursos/academia-esp32-profissional/

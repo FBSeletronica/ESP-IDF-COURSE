@@ -1,6 +1,23 @@
 ## ESP-NOW Receiver
 
-This example shows how to use ESP-NOW to receive data from other ESP32 and control a LED
+**Board:** Franzininho WiFi LAB01 (ESP32-S2)  
+**ESP-IDF:** builds with 6.1 and 5.5
+
+### How to use
+
+1. Get the MAC address of this board with the [esp-now-get-mac](../esp-now-get-mac) example.
+2. Set this address in the [esp-now-sender](../esp-now-sender) example and flash it to a second board.
+3. Run `idf.py build flash monitor` in this folder to flash the receiver.
+4. Press the button of the sender. The LED on GPIO14 of the receiver changes state.
+
+Using another board? See [Using Another Board](../../README.md#using-another-board).
+
+When switching ESP-IDF versions, delete the `build` folder and the `sdkconfig` and `dependencies.lock` files before building. The board settings are restored from `sdkconfig.defaults`.
+
+### About
+
+This example shows how to use ESP-NOW to receive data from another ESP32 and control the LED on GPIO14.
+
 This code is part of the course "Academia ESP32 Profissional" by Fábio Souza
 The course is available on https://cursos.embarcados.com.br/cursos/academia-esp32-profissional/
 

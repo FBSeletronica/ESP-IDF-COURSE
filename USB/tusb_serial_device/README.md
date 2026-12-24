@@ -1,6 +1,3 @@
-| Supported Targets | ESP32-P4 | ESP32-S2 | ESP32-S3 |
-| ----------------- | -------- | -------- | -------- |
-
 # TinyUSB Serial Device Example
 
 **Board:** Franzininho WiFi LAB01 (ESP32-S2)  
@@ -16,8 +13,6 @@ Using another board? See [Using Another Board](../../README.md#using-another-boa
 When switching ESP-IDF versions, delete the `build` folder and the `sdkconfig` and `dependencies.lock` files before building. The board settings are restored from `sdkconfig.defaults`.
 
 ### About
-
-(See the README.md file in the upper level 'examples' directory for more information about examples.)
 
 This example shows how to set up ESP chip to work as a USB Serial Device.
 
@@ -36,7 +31,7 @@ Any ESP board that have USB-OTG supported.
 
 _Note:_ In case your board doesn't have micro-USB connector connected to USB-OTG peripheral, you may have to DIY a cable and connect **D+** and **D-** to the pins listed below.
 
-See common pin assignments for USB Device examples from [upper level](../../README.md#common-pin-assignments).
+On the ESP32-S2, **D-** is GPIO19 and **D+** is GPIO20. The Franzininho WiFi LAB01 already has these pins connected to its USB port.
 
 ### Build and Flash
 
@@ -46,11 +41,7 @@ Build the project and flash it to the board, then run monitor tool to view seria
 idf.py -p PORT flash monitor
 ```
 
-(Replace PORT with the name of the serial port to use.)
-
-(To exit the serial monitor, type ``Ctrl-]``.)
-
-See the Getting Started Guide for full steps to configure and use ESP-IDF to build projects.
+Replace PORT with the name of the serial port. To exit the monitor, type `Ctrl-]`.
 
 ## Example Output
 

@@ -1,6 +1,3 @@
-| Supported Targets | ESP32 | ESP32-C2 | ESP32-C3 | ESP32-C6 | ESP32-P4 | ESP32-S2 | ESP32-S3 |
-| ----------------- | ----- | -------- | -------- | -------- | -------- | -------- | -------- |
-
 # HTTP Restful API Server Example
 
 **Board:** Franzininho WiFi LAB01 (ESP32-S2)  
@@ -16,8 +13,6 @@ Using another board? See [Using Another Board](../README.md#using-another-board)
 When switching ESP-IDF versions, delete the `build` folder and the `sdkconfig` and `dependencies.lock` files before building. The board settings are restored from `sdkconfig.defaults`.
 
 ### About
-
-(See the README.md file in the upper level 'examples' directory for more information about examples.)
 
 ## Overview
 

@@ -1,6 +1,3 @@
-| Supported Targets | ESP32-P4 | ESP32-S2 | ESP32-S3 |
-| ----------------- | -------- | -------- | -------- |
-
 # TinyUSB Sample Descriptor
 
 **Board:** Franzininho WiFi LAB01 (ESP32-S2)  
@@ -17,8 +14,6 @@ When switching ESP-IDF versions, delete the `build` folder and the `sdkconfig` a
 
 ### About
 
-(See the README.md file in the upper level 'examples' directory for more information about examples.)
-
 This example shows how to set up ESP chip to get log output via Serial Device connection.
 
 As a USB stack, a TinyUSB component is used.
@@ -29,10 +24,6 @@ As a USB stack, a TinyUSB component is used.
 
 Any ESP boards that have USB-OTG supported.
 
-#### Pin Assignment
-
-See common pin assignments for USB Device examples from [upper level](../../README.md#common-pin-assignments).
-
 ### Build and Flash
 
 Build the project and flash it to the board, then run monitor tool to view serial output:
@@ -41,11 +32,7 @@ Build the project and flash it to the board, then run monitor tool to view seria
 idf.py -p PORT flash monitor
 ```
 
-(Replace PORT with the name of the serial port to use.)
-
-(To exit the serial monitor, type ``Ctrl-]``.)
-
-See the Getting Started Guide for full steps to configure and use ESP-IDF to build projects.
+Replace PORT with the name of the serial port. To exit the monitor, type `Ctrl-]`.
 
 ## Serial Connection
 

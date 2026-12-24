@@ -1,5 +1,20 @@
-## RAM memory organization
-This example shows how get the free memory in the RAM and IRAM
+## RAM Memory Organization
+
+**Board:** any ESP32 board  
+**ESP-IDF:** builds with 6.1 and 5.5
+
+### How to use
+
+1. Run `idf.py build flash monitor`.
+
+Using another board? See [Using Another Board](../../README.md#using-another-board).
+
+When switching ESP-IDF versions, delete the `build` folder and the `sdkconfig` and `dependencies.lock` files before building. The board settings are restored from `sdkconfig.defaults`.
+
+### About
+
+This example shows how to get the free memory in the DRAM and IRAM.
+
 This code is part of the course "Academia ESP32 Profissional" by Fábio Souza
 The course is available on https://cursos.embarcados.com.br/cursos/academia-esp32-profissional/
 
