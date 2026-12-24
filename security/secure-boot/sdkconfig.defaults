@@ -22,6 +22,8 @@ CONFIG_NVS_ENCRYPTION=y
 CONFIG_NVS_SEC_KEY_PROTECT_USING_FLASH_ENC=y
 
 # OTA example
+# Needed for the partial download with ESP-IDF 6 or newer
+CONFIG_ESP_HTTPS_OTA_ENABLE_PARTIAL_DOWNLOAD=y
 CONFIG_EXAMPLE_FIRMWARE_UPGRADE_URL="https://raw.githubusercontent.com/FBSeletronica/ESP-IDF-COURSE/main/security/secure-boot/bin/secure-boot.bin"
 CONFIG_EXAMPLE_USE_CERT_BUNDLE=y
 CONFIG_EXAMPLE_ENABLE_PARTIAL_HTTP_DOWNLOAD=y
