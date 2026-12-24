@@ -1,42 +1,71 @@
 name: Build examples
 
+# Pull request: builds only the changed examples (or all of them, if .github/ changes).
+# Manual (Actions tab > Run workflow): builds all examples, or a single folder.
 on:
-  push:
-    branches: [main]
   pull_request:
   workflow_dispatch:
+    inputs:
+      filter:
+        description: "Folder to build, e.g. I2C (empty = all)"
+        required: false
+        default: ""
+      target:
+        description: "Build for another chip, e.g. esp32s3 (empty = the chip of each example)"
+        required: false
+        default: ""
 
 permissions:
   contents: read
 
+concurrency:
+  group: build-${{ github.ref }}-${{ inputs.filter }}-${{ inputs.target }}
+  cancel-in-progress: true
+
 jobs:
-  build:
+  list:
     runs-on: ubuntu-latest
+    outputs:
+      examples: ${{ steps.list.outputs.examples }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - id: list
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+          FILTER: ${{ inputs.filter }}
+          TARGET: ${{ inputs.target }}
+        run: |
+          examples=$(python3 .github/scripts/list_examples.py ${BASE:+--base "$BASE"} --filter="$FILTER" --target="$TARGET")
+          echo "examples=$examples" >> "$GITHUB_OUTPUT"
+          echo "$examples" | jq -r '"\(length) examples", (.[] | "- \(.path) (\(.target))")' >> "$GITHUB_STEP_SUMMARY"
+
+  build:
+    needs: list
+    if: needs.list.outputs.examples != '[]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
     strategy:
       fail-fast: false
       matrix:
-        idf: ["release-v5.5", "v6.1"]
-        example:
-          - FreeRTOS/queue-isr
-          - FreeRTOS/semaphore-counter
-          - FreeRTOS/semaphore_binary
-          - FreeRTOS/task
-          - FreeRTOS/task-notification
-          - I2C/i2c-lm75
-          - JSON/json_parser
-          - UART/uart_basic
-          - WIFI/wifi-connect
-          - WIFI/wifi-connect-http-request
-          - WIFI/wifi-disconnection-error
-    name: ${{ matrix.example }} (${{ matrix.idf }})
+        idf: ["v6.1", "release-v5.5"]
+        example: ${{ fromJSON(needs.list.outputs.examples) }}
+    name: ${{ matrix.example.path }} (${{ matrix.idf }}, ${{ matrix.example.target }})
     container: espressif/idf:${{ matrix.idf }}
     steps:
       - uses: actions/checkout@v4
       - name: Build
         shell: bash
+        env:
+          EXAMPLE_PATH: ${{ matrix.example.path }}
+          TARGET: ${{ matrix.example.target }}
+          OTHER_TARGET: ${{ inputs.target }}
         run: |
           . "$IDF_PATH/export.sh"
-          cd "${{ matrix.example }}"
-          rm -f sdkconfig sdkconfig.old
-          idf.py set-target esp32s2
+          cd "$EXAMPLE_PATH"
+          # With a tracked sdkconfig, build the project exactly as the student gets it
+          if [ ! -f sdkconfig ] || [ -n "$OTHER_TARGET" ]; then
+            idf.py set-target "$TARGET"
+          fi
           idf.py build

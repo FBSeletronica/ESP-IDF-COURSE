@@ -51,6 +51,18 @@ char *getAuthModeName(wifi_auth_mode_t wifi_auth_mode)
         return "WIFI_AUTH_OWE";
     case WIFI_AUTH_MAX:
         return "WIFI_AUTH_MAX";
+    case WIFI_AUTH_WPA_ENTERPRISE:
+        return "WIFI_AUTH_WPA_ENTERPRISE";
+    case WIFI_AUTH_WPA3_ENTERPRISE:
+        return "WIFI_AUTH_WPA3_ENTERPRISE";
+    case WIFI_AUTH_WPA2_WPA3_ENTERPRISE:
+        return "WIFI_AUTH_WPA2_WPA3_ENTERPRISE";
+    case WIFI_AUTH_WPA3_ENT_192:
+        return "WIFI_AUTH_WPA3_ENT_192";
+    case WIFI_AUTH_DPP:
+        return "WIFI_AUTH_DPP";
+    default:                        //modes that exist only in some ESP-IDF versions
+        break;
     }
     return "NOT FOUND";
 }

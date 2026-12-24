@@ -1,4 +1,19 @@
 ## WIFI Disconnect Example
+
+**Board:** Franzininho WiFi LAB01 (ESP32-S2)  
+**ESP-IDF:** builds with 6.1 and 5.5
+
+### How to use
+
+1. Run `idf.py menuconfig` and set the network in *WiFi Configuration*.
+2. Run `idf.py build flash monitor`.
+
+Using another board? See [Using Another Board](../../README.md#using-another-board).
+
+When switching ESP-IDF versions, delete the `build` folder and the `sdkconfig` and `dependencies.lock` files before building. The board settings are restored from `sdkconfig.defaults`; the Wi-Fi network must be set again.
+
+### About
+
 This example shows how to Disconnect from a WIFI network
 This code is part of the course "Programe o ESP32 com ESP-IDF" by Fábio Souza
 The course is available on https://cursos.embarcados.com.br/cursos/academia-esp32-profissional/

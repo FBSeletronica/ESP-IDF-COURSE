@@ -1,0 +1,6 @@
+# Used only with ESP-IDF 6 or newer. In 5.x, MQTT is already part of ESP-IDF.
+dependencies:
+  espressif/mqtt:
+    version: "^1.0.0"
+    rules:
+      - if: "idf_version >=6.0"
