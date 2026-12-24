@@ -57,7 +57,7 @@ static void on_stack_sync(void) {
 }
 
 static void nimble_host_config_init(void) {
-    /* Callbacks do host */
+    /* Host callbacks */
     ble_hs_cfg.reset_cb          = on_stack_reset;           // Reset callback
     ble_hs_cfg.sync_cb           = on_stack_sync;            // Sync callback
     ble_hs_cfg.gatts_register_cb = gatt_svr_register_cb;     // GATT registration
@@ -112,8 +112,8 @@ void app_main(void) {
     }
 
     static Relay s_relay;
-    const int RELAY_PIN = 10; // ou CONFIG_RELAY_GPIO
-    relay_init(&s_relay, RELAY_PIN, RELAY_NO, 0); // NO, inicial OFF
+    const int RELAY_PIN = 10; // or CONFIG_RELAY_GPIO
+    relay_init(&s_relay, RELAY_PIN, RELAY_NO, 0); // NO, initially OFF
 
     /* Init services */
     heart_rate_init();      // heart rate service

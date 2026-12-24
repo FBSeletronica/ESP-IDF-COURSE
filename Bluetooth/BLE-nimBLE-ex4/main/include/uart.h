@@ -15,8 +15,8 @@ extern "C" {
 #endif
 
 // Handle values filled after ble_gatts_add_svcs()
-extern uint16_t uart_rx_val_handle;  // Cliente -> ESP (WRITE)
-extern uint16_t uart_tx_val_handle;  // ESP -> Cliente (NOTIFY)
+extern uint16_t uart_rx_val_handle;  // Client -> ESP (WRITE)
+extern uint16_t uart_tx_val_handle;  // ESP -> Client (NOTIFY)
 
 // Initit Uart service and bind a relay instance
 void uart_init(Relay *relay);

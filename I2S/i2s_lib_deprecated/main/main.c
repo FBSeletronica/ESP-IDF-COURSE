@@ -24,7 +24,7 @@
 
 
 #define I2S_PORT I2S_NUM_0   // I2S port number 
-#define SAMPLE_RATE 16000    // Sample rate de 16kHz
+#define SAMPLE_RATE 16000    // Sample rate of 16 kHz
 #define BITS_PER_SAMPLE 16   // bits for each sample 
 #define BUFFER_SIZE 1024     // Buffer size for I2S reading
 
