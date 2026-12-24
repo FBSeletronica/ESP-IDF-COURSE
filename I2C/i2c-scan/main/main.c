@@ -14,60 +14,58 @@
 * No warranty of any kind is provided.
 *******************************************************************************/
 #include <stdio.h>
-#include <freertos/FreeRTOS.h>
-#include <freertos/task.h>
-#include <driver/i2c.h>
-#include <esp_log.h>
+#include "freertos/FreeRTOS.h"
+#include "freertos/task.h"
+#include "driver/i2c_master.h"
+#include "esp_log.h"
 
-static char tag[] = "I2C Scanner";  //tag for logging
+static const char *tag = "I2C Scanner";  //tag for logging
 
-//define for i2c 
-#define I2C_MASTER_SCL_IO           9                           /*!< GPIO number used for I2C master clock */
-#define I2C_MASTER_SDA_IO           8                           /*!< GPIO number used for I2C master data  */
-#define I2C_MASTER_NUM              0                           /*!< I2C master i2c port number, the number of i2c peripheral interfaces available will depend on the chip */
-#define I2C_MASTER_FREQ_HZ          400000                      /*!< I2C master clock frequency */
-#define I2C_MASTER_TX_BUF_DISABLE   0                           /*!< I2C master doesn't need buffer */
-#define I2C_MASTER_RX_BUF_DISABLE   0                           /*!< I2C master doesn't need buffer */
-#define ACK_CHECK_EN                0x1                         /*!< I2C master will check ack from slave*/
-#define ACK_CHECK_DIS               0x0                         /*!< I2C master will not check ack from slave */
-#define ACK_VAL                     0x0                         /*!< I2C ack value */
-#define NACK_VAL                    0x1                         /*!< I2C nack value */
+//define for i2c
+#define I2C_MASTER_SCL_IO           9           //gpio number for i2c clock - SCL
+#define I2C_MASTER_SDA_IO           8           //gpio number for i2c data - SDA
+#define I2C_MASTER_NUM              I2C_NUM_0   //i2c controller number
+#define I2C_TIMEOUT_MS              50          //maximum time to wait for an answer
 
+#define I2C_FIRST_ADDRESS           0x08        //addresses below and above this range are reserved
+#define I2C_LAST_ADDRESS            0x77
 
 //main function
-void app_main()
+void app_main(void)
 {
-   	ESP_LOGI(tag, "Starting I2C ");     //logging
+    int devices = 0;            //number of devices found
 
-    //i2c configuration structure
-	i2c_config_t i2c_config = {
-	.mode = I2C_MODE_MASTER,                    //set as master mode
-	.sda_io_num = I2C_MASTER_SDA_IO,            //set SDA pin
-    .sda_pullup_en = GPIO_PULLUP_ENABLE,        //enable pullup on SDA
-	.scl_io_num = I2C_MASTER_SCL_IO,            //set SCL pin
-    .scl_pullup_en = GPIO_PULLUP_ENABLE,        //enable pullup on SCL
-	.master.clk_speed = I2C_MASTER_FREQ_HZ,     //set clock frequency
+    ESP_LOGI(tag, "Starting I2C");
+
+    //i2c bus configuration
+    const i2c_master_bus_config_t bus_config = {
+        .i2c_port = I2C_MASTER_NUM,                 //set the controller
+        .sda_io_num = I2C_MASTER_SDA_IO,            //set SDA pin
+        .scl_io_num = I2C_MASTER_SCL_IO,            //set SCL pin
+        .clk_source = I2C_CLK_SRC_DEFAULT,          //default clock source
+        .glitch_ignore_cnt = 7,                     //typical value for the noise filter
+        .flags.enable_internal_pullup = true,       //enable pullup on SDA and SCL
     };
-	i2c_param_config(I2C_MASTER_NUM, &i2c_config);        //set configuration to i2c peripheral                                      
-	i2c_driver_install(I2C_MASTER_NUM,i2c_config.mode,I2C_MASTER_RX_BUF_DISABLE,I2C_MASTER_TX_BUF_DISABLE, 0); //install master driver
+    i2c_master_bus_handle_t bus;
+    ESP_ERROR_CHECK(i2c_new_master_bus(&bus_config, &bus));     //create the bus
 
-    ESP_LOGI(tag, "I2C Started");   //logging
+    ESP_LOGI(tag, "Scanning I2C addresses...");
 
-    ESP_LOGI(tag, "Scanning I2C Addresses... ");        //log message
-
-    //scan i2c addresses from 0 to 127
-	for (int i=0; i< 128; i++) 
+    for (uint16_t address = I2C_FIRST_ADDRESS; address <= I2C_LAST_ADDRESS; address++)
     {
-		i2c_cmd_handle_t cmd = i2c_cmd_link_create();                           //create a command link
-		i2c_master_start(cmd);                                                  //start the command link
-		i2c_master_write_byte(cmd, (i << 1) | I2C_MASTER_WRITE, ACK_CHECK_EN);  //write the address to the slave
-		i2c_master_stop(cmd);                                                   //stop the command link
+        esp_err_t err = i2c_master_probe(bus, address, I2C_TIMEOUT_MS);     //check if there is an answer in this address
 
-		esp_err_t esp_error_code = i2c_master_cmd_begin(I2C_MASTER_NUM, cmd, pdMS_TO_TICKS(10));   //send the command link
+        if (err == ESP_OK)
+        {
+            ESP_LOGI(tag, "Found = 0x%02X", address);
+            devices++;
+        }
+        else if (err == ESP_ERR_TIMEOUT)
+        {
+            ESP_LOGE(tag, "Bus error. Check the wiring and the pull-up resistors");
+            break;
+        }
+    }
 
-        if (esp_error_code == ESP_OK)                            //if the command link is successful
-            ESP_LOGI(tag, "Found=0x%x", i);                      //log the address
-		i2c_cmd_link_delete(cmd);                                //delete the command link
-	}
-    ESP_LOGI(tag, "Scanner finished");                         //log message
+    ESP_LOGI(tag, "Scanner finished. Devices found: %d", devices);
 }
