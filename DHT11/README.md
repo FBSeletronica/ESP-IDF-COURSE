@@ -1,4 +1,19 @@
 ## DHT11 - Temperature and Humidity Sensor
+
+**Board:** Franzininho WiFi LAB01 (ESP32-S2)  
+**ESP-IDF:** builds with 6.1 and 5.5
+
+### How to use
+
+1. Connect the DHT11 data pin to GPIO15, and the OLED display to GPIO8 (SDA) and GPIO9 (SCL).
+2. Run `idf.py build flash monitor`.
+
+Using another board? See [Using Another Board](../README.md#using-another-board).
+
+When switching ESP-IDF versions, delete the `build` folder and the `sdkconfig` and `dependencies.lock` files before building. The board settings are restored from `sdkconfig.defaults`.
+
+### About
+
 This example shows how to read the temperature and humidity from the DHT11 sensor
 and display the data on the OLED display
 

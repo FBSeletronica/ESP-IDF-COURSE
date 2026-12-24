@@ -1,5 +1,19 @@
 ##  Unit Test
 
+**Board:** Franzininho WiFi LAB01 (ESP32-S2)  
+**ESP-IDF:** builds with 6.1 and 5.5
+
+### How to use
+
+1. To run the application, run `idf.py build flash monitor` in this folder.
+2. To run the tests, do the same inside the `test_app` folder.
+
+Using another board? See [Using Another Board](../README.md#using-another-board).
+
+When switching ESP-IDF versions, delete the `build` folder and the `sdkconfig` and `dependencies.lock` files before building. The board settings are restored from `sdkconfig.defaults`.
+
+### About
+
 This example implements an unit testing application running on ESP32.
 
 This code is part of the course "Academia ESP32 Profissional" by Fábio Souza
