@@ -8,6 +8,8 @@
 1. Set the access point name and password in `main/main.c`.
 2. Run `idf.py build flash monitor`.
 
+Using another board? See [Using Another Board](../../README.md#using-another-board).
+
 When switching ESP-IDF versions, delete the `build` folder and the `sdkconfig` and `dependencies.lock` files before building. The board settings are restored from `sdkconfig.defaults`.
 
 ### About

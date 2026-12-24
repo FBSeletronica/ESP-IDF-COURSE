@@ -10,6 +10,8 @@
 
 With ESP-IDF 6, the first build downloads the MQTT component and needs an internet connection.
 
+Using another board? See [Using Another Board](../../README.md#using-another-board).
+
 When switching ESP-IDF versions, delete the `build` folder and the `sdkconfig` and `dependencies.lock` files before building. The board settings are restored from `sdkconfig.defaults`; the Wi-Fi network must be set again.
 
 ### About

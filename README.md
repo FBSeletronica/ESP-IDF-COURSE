@@ -31,18 +31,47 @@ There are also standalone examples and templates for common development workflow
 
 ## How To Use
 
-1. Install and configure ESP-IDF on your machine.
+1. Install and configure ESP-IDF on your machine. The course uses ESP-IDF 6.1 (see [ESP-IDF Version](#esp-idf-version)).
 2. Open the example project you want to study.
 3. Read the local `README.md` inside that project folder.
 4. Build and flash the project with the usual ESP-IDF workflow, for example:
 
 ```bash
-idf.py set-target esp32
 idf.py build
 idf.py -p PORT flash monitor
 ```
 
 Replace `PORT` with the serial port used by your board.
+
+If your board is not the one shown in the example `README.md`, read [Using Another Board](#using-another-board) first.
+
+## ESP-IDF Version
+
+The course uses ESP-IDF 6.1. The examples are being updated to also build with ESP-IDF 5.5. The updated ones show the supported versions in their `README.md`.
+
+You do not need to select a version in the project: it builds with the ESP-IDF version active in your terminal or IDE.
+
+## Using Another Board
+
+Most examples are configured for the Franzininho WiFi LAB01 (ESP32-S2). To use another board:
+
+1. **Select the chip.** Run this inside the example folder, using `esp32`, `esp32s3`, `esp32c3`, `esp32c6`, etc.:
+
+   ```bash
+   idf.py set-target esp32s3
+   ```
+
+   This command recreates `sdkconfig`, so select the chip before changing anything in `menuconfig`.
+
+2. **Check the console.** The examples send the logs through the native USB port of the ESP32-S2 (`CONFIG_ESP_CONSOLE_USB_CDC`). If your board uses a USB-to-serial converter and nothing shows up in the monitor, run `idf.py menuconfig` and select *Component config > ESP System Settings > Channel for console output > Default: UART0*.
+
+3. **Check the flash size.** The examples use 4 MB. If your board is different, change it in *Serial flasher config > Flash size*.
+
+4. **Change the pins.** GPIO numbers are different on each board. Compare the pins used in the code (or in `menuconfig`) with the pinout of your board, mainly LEDs, buttons, and I2C, SPI, and ADC pins.
+
+5. **Check if the chip has the feature.** For example, the ESP32-S2 has no Bluetooth, only the original ESP32 has Bluetooth Classic, and the DAC exists only in the ESP32 and ESP32-S2.
+
+If the build ends with `app partition is too small`, select *Partition Table > Single factory app (large), no OTA* in `menuconfig`. This happens, for example, with some Wi-Fi examples on the ESP32-C6.
 
 ## Who This Repository Is For
 
