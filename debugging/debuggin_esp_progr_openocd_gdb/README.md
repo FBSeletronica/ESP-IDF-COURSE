@@ -1,4 +1,19 @@
 ## DHT11 - Temperature and Humidity Sensor
+
+**Board:** Franzininho WiFi LAB01 (ESP32-S2)  
+**ESP-IDF:** builds with 6.1 and 5.5
+
+### How to use
+
+1. Connect the ESP-PROG to the JTAG pins of the board.
+2. Build and flash the project, then start the debug session in VS Code or Espressif-IDE, as shown in the lesson.
+
+Using another board? See [Using Another Board](../../README.md#using-another-board).
+
+When switching ESP-IDF versions, delete the `build` folder and the `sdkconfig` and `dependencies.lock` files before building. The board settings are restored from `sdkconfig.defaults`.
+
+### About
+
 This example shows how to read the temperature and humidity from the DHT11 sensor
 and display the data on the OLED display
 
