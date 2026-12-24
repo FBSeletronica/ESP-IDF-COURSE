@@ -5,6 +5,7 @@
 #include "freertos/event_groups.h"
 #include "freertos/semphr.h"
 #include "esp_system.h"
+#include "esp_idf_version.h"
 #include "esp_mac.h"
 #include "esp_wifi.h"
 #include "esp_event.h"
@@ -32,7 +33,7 @@ static int s_retry_num = 0;                 //retry number
   
 char *get_wifi_disconnection_string(wifi_err_reason_t wifi_err_reason)
 {
-    switch (wifi_err_reason)            //switch wifi error reason
+    switch (wifi_err_reason)
     {
     case WIFI_REASON_UNSPECIFIED:
         return "WIFI_REASON_UNSPECIFIED";
@@ -40,14 +41,8 @@ char *get_wifi_disconnection_string(wifi_err_reason_t wifi_err_reason)
         return "WIFI_REASON_AUTH_EXPIRE";
     case WIFI_REASON_AUTH_LEAVE:
         return "WIFI_REASON_AUTH_LEAVE";
-    case WIFI_REASON_ASSOC_EXPIRE:
-        return "WIFI_REASON_ASSOC_EXPIRE";
     case WIFI_REASON_ASSOC_TOOMANY:
         return "WIFI_REASON_ASSOC_TOOMANY";
-    case WIFI_REASON_NOT_AUTHED:
-        return "WIFI_REASON_NOT_AUTHED";
-    case WIFI_REASON_NOT_ASSOCED:
-        return "WIFI_REASON_NOT_ASSOCED";
     case WIFI_REASON_ASSOC_LEAVE:
         return "WIFI_REASON_ASSOC_LEAVE";
     case WIFI_REASON_ASSOC_NOT_AUTHED:
@@ -148,6 +143,29 @@ char *get_wifi_disconnection_string(wifi_err_reason_t wifi_err_reason)
         return "WIFI_REASON_ASSOC_COMEBACK_TIME_TOO_LONG";
     case WIFI_REASON_SA_QUERY_TIMEOUT:
         return "WIFI_REASON_SA_QUERY_TIMEOUT";
+    case WIFI_REASON_NO_AP_FOUND_W_COMPATIBLE_SECURITY:
+        return "WIFI_REASON_NO_AP_FOUND_W_COMPATIBLE_SECURITY";
+    case WIFI_REASON_NO_AP_FOUND_IN_AUTHMODE_THRESHOLD:
+        return "WIFI_REASON_NO_AP_FOUND_IN_AUTHMODE_THRESHOLD";
+    case WIFI_REASON_NO_AP_FOUND_IN_RSSI_THRESHOLD:
+        return "WIFI_REASON_NO_AP_FOUND_IN_RSSI_THRESHOLD";
+#if ESP_IDF_VERSION >= ESP_IDF_VERSION_VAL(6, 0, 0)     //names changed in ESP-IDF 6
+    case WIFI_REASON_DISASSOC_DUE_TO_INACTIVITY:
+        return "WIFI_REASON_DISASSOC_DUE_TO_INACTIVITY";
+    case WIFI_REASON_CLASS2_FRAME_FROM_NONAUTH_STA:
+        return "WIFI_REASON_CLASS2_FRAME_FROM_NONAUTH_STA";
+    case WIFI_REASON_CLASS3_FRAME_FROM_NONASSOC_STA:
+        return "WIFI_REASON_CLASS3_FRAME_FROM_NONASSOC_STA";
+#else
+    case WIFI_REASON_ASSOC_EXPIRE:
+        return "WIFI_REASON_ASSOC_EXPIRE";
+    case WIFI_REASON_NOT_AUTHED:
+        return "WIFI_REASON_NOT_AUTHED";
+    case WIFI_REASON_NOT_ASSOCED:
+        return "WIFI_REASON_NOT_ASSOCED";
+#endif
+    default:
+        break;
     }
     return "UNKNOWN";
 }
@@ -164,6 +182,9 @@ static void event_handler(void* arg, esp_event_base_t event_base,
                  get_wifi_disconnection_string(wifi_event_sta_disconnected->reason));
 
         if (wifi_event_sta_disconnected->reason == WIFI_REASON_NO_AP_FOUND ||         //if wifi event data reason is no ap found or
+            wifi_event_sta_disconnected->reason == WIFI_REASON_NO_AP_FOUND_W_COMPATIBLE_SECURITY ||
+            wifi_event_sta_disconnected->reason == WIFI_REASON_NO_AP_FOUND_IN_AUTHMODE_THRESHOLD ||
+            wifi_event_sta_disconnected->reason == WIFI_REASON_NO_AP_FOUND_IN_RSSI_THRESHOLD ||
             wifi_event_sta_disconnected->reason == WIFI_REASON_ASSOC_LEAVE ||         //if wifi event data reason is assoc leave or  
             wifi_event_sta_disconnected->reason == WIFI_REASON_AUTH_EXPIRE)           //if wifi event data reason is auth expire
         {

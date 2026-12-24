@@ -1,4 +1,4 @@
-# Usado somente no ESP-IDF 6 ou mais novo. No 5.x, o MQTT ja vem no ESP-IDF.
+# Used only with ESP-IDF 6 or newer. In 5.x, MQTT is already part of ESP-IDF.
 dependencies:
   espressif/mqtt:
     version: "^1.0.0"

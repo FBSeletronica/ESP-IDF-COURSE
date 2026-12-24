@@ -1,13 +1,13 @@
 name: Build examples
 
-# Pull request: compila só os exemplos alterados (ou todos, se .github/ mudar).
-# Manual (aba Actions > Run workflow): compila todos, ou só uma pasta.
+# Pull request: builds only the changed examples (or all of them, if .github/ changes).
+# Manual (Actions tab > Run workflow): builds all examples, or a single folder.
 on:
   pull_request:
   workflow_dispatch:
     inputs:
-      filtro:
-        description: "Pasta a compilar, ex.: I2C (vazio = todos)"
+      filter:
+        description: "Folder to build, e.g. I2C (empty = all)"
         required: false
         default: ""
 
@@ -19,47 +19,47 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  listar:
+  list:
     runs-on: ubuntu-latest
     outputs:
-      exemplos: ${{ steps.lista.outputs.exemplos }}
+      examples: ${{ steps.list.outputs.examples }}
     steps:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
-      - id: lista
+      - id: list
         env:
           BASE: ${{ github.event.pull_request.base.sha }}
-          FILTRO: ${{ inputs.filtro }}
+          FILTER: ${{ inputs.filter }}
         run: |
-          lista=$(python3 .github/scripts/listar_exemplos.py ${BASE:+--base "$BASE"} --filtro="$FILTRO")
-          echo "exemplos=$lista" >> "$GITHUB_OUTPUT"
-          echo "$lista" | jq -r '"\(length) exemplos", (.[] | "- \(.pasta) (\(.chip))")' >> "$GITHUB_STEP_SUMMARY"
+          examples=$(python3 .github/scripts/list_examples.py ${BASE:+--base "$BASE"} --filter="$FILTER")
+          echo "examples=$examples" >> "$GITHUB_OUTPUT"
+          echo "$examples" | jq -r '"\(length) examples", (.[] | "- \(.path) (\(.target))")' >> "$GITHUB_STEP_SUMMARY"
 
   build:
-    needs: listar
-    if: needs.listar.outputs.exemplos != '[]'
+    needs: list
+    if: needs.list.outputs.examples != '[]'
     runs-on: ubuntu-latest
     timeout-minutes: 20
     strategy:
       fail-fast: false
       matrix:
         idf: ["v6.1", "release-v5.5"]
-        exemplo: ${{ fromJSON(needs.listar.outputs.exemplos) }}
-    name: ${{ matrix.exemplo.pasta }} (${{ matrix.idf }}, ${{ matrix.exemplo.chip }})
+        example: ${{ fromJSON(needs.list.outputs.examples) }}
+    name: ${{ matrix.example.path }} (${{ matrix.idf }}, ${{ matrix.example.target }})
     container: espressif/idf:${{ matrix.idf }}
     steps:
       - uses: actions/checkout@v4
       - name: Build
         shell: bash
         env:
-          PASTA: ${{ matrix.exemplo.pasta }}
-          CHIP: ${{ matrix.exemplo.chip }}
+          EXAMPLE_PATH: ${{ matrix.example.path }}
+          TARGET: ${{ matrix.example.target }}
         run: |
           . "$IDF_PATH/export.sh"
-          cd "$PASTA"
-          # Com sdkconfig no repositório, compila como o aluno recebe o projeto
+          cd "$EXAMPLE_PATH"
+          # With a tracked sdkconfig, build the project exactly as the student gets it
           if [ ! -f sdkconfig ]; then
-            idf.py set-target "$CHIP"
+            idf.py set-target "$TARGET"
           fi
           idf.py build

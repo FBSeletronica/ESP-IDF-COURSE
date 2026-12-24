@@ -1,18 +1,18 @@
 ## MQTT Subscribe Example
 
-**Placa:** Franzininho WiFi LAB01 (ESP32-S2)  
-**ESP-IDF:** compila no 6.1 e no 5.5
+**Board:** Franzininho WiFi LAB01 (ESP32-S2)  
+**ESP-IDF:** builds with 6.1 and 5.5
 
-### Como usar
+### How to use
 
-1. Rode `idf.py menuconfig` e preencha a rede em *WiFi Configuration* e o broker em *MQTT Configuration*.
-2. Rode `idf.py build flash monitor`.
+1. Run `idf.py menuconfig` and set the network in *WiFi Configuration* and the broker in *MQTT Configuration*.
+2. Run `idf.py build flash monitor`.
 
-No ESP-IDF 6, a primeira compilação baixa o componente MQTT e precisa de internet.
+With ESP-IDF 6, the first build downloads the MQTT component and needs an internet connection.
 
-Ao trocar de versão do ESP-IDF, apague a pasta `build` e os arquivos `sdkconfig` e `dependencies.lock` antes de compilar. As configurações da placa voltam do `sdkconfig.defaults`; a rede Wi-Fi precisa ser preenchida de novo.
+When switching ESP-IDF versions, delete the `build` folder and the `sdkconfig` and `dependencies.lock` files before building. The board settings are restored from `sdkconfig.defaults`; the Wi-Fi network must be set again.
 
-### Sobre
+### About
 
 This example shows how to connect to a MQTT broker and subscribe to a topic.
 This code is part of the course "Programe o ESP32 com ESP-IDF" by Fábio Souza
