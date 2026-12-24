@@ -27,8 +27,8 @@
 #define LED2_PIN 14          //GPIO33
 #define BUTTON1_PIN 2        //GPIO2
 
-TaskHandle_t xTask1;           /*hadle da task1*/
-TimerHandle_t xTimer1,xTimer2; /*handle dos timers*/
+TaskHandle_t xTask1;           /*task1 handle*/
+TimerHandle_t xTimer1,xTimer2; /*timer handles*/
 
 // Task functions
 void task1(void *pvParameter);

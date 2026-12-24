@@ -14,18 +14,7 @@ When switching ESP-IDF versions, delete the `build` folder and the `sdkconfig` a
 
 ### About
 
-This example shows how to connect to configured wifi network in AP mode
-This code is part of the course "Programe o ESP32 com ESP-IDF" by Fábio Souza
-The course is available on https://cursos.embarcados.com.br/cursos/academia-esp32-profissional/
-
-This example code Creative Commons Attribution 4.0 International License.
-When using the code, you must keep the above copyright notice,
-this list of conditions and the following disclaimer in the source code.
-(http://creativecommons.org/licenses/by/4.0/)
-
-Author: Fábio Souza
-This code is for teaching purposes only.
-No warranty of any kind is provided.
+This example shows how to create a Wi-Fi access point (AP mode). Connect a phone or a computer to the network created by the board and see the connection in the log.
 
 This code is part of the course "Academia ESP32 Profissional" by Fábio Souza
 The course is available on https://cursos.embarcados.com.br/cursos/academia-esp32-profissional/

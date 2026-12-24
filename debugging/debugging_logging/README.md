@@ -1,4 +1,4 @@
-# Logging Library
+# Debugging with Logs
 
 **Board:** Franzininho WiFi LAB01 (ESP32-S2)  
 **ESP-IDF:** builds with 6.1 and 5.5
@@ -13,6 +13,8 @@ Using another board? See [Using Another Board](../../README.md#using-another-boa
 When switching ESP-IDF versions, delete the `build` folder and the `sdkconfig` and `dependencies.lock` files before building. The board settings are restored from `sdkconfig.defaults`.
 
 ### About
+
+This example shows how to use the logs to debug a program. The same five messages (error, warning, info, debug and verbose) are printed after each change of level with `esp_log_level_set`, so you can see which ones appear at each level. The project also has a second file, `lib.c`, with its own tag, to show that the level is set per tag.
 
 This code is part of the course "Academia ESP32 Profissional" by Fábio Souza
 The course is available on https://cursos.embarcados.com.br/cursos/academia-esp32-profissional/

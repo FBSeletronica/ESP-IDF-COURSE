@@ -33,7 +33,7 @@ static const char *TAG = "MQTT Example";
 static esp_mqtt_client_handle_t client; //handler for mqtt client
 
 /*
-* Função de callback para eventos MQTT
+* Callback function for MQTT events
 */
 static void mqtt_event_handler(void *event_handler_arg,esp_event_base_t event_base, 
                                 int32_t event_id, void *event_data)

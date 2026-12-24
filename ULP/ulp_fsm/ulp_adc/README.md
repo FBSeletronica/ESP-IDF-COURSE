@@ -1,6 +1,3 @@
-| Supported Targets | ESP32 | ESP32-S3 |
-| ----------------- | ----- | -------- |
-
 # ULP ADC Example
 
 **Board:** any ESP32 or ESP32-S3 board. It does not run on the Franzininho WiFi LAB01 (ESP32-S2).  

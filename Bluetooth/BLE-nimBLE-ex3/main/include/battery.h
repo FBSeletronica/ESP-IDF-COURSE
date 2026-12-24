@@ -21,7 +21,7 @@ extern uint16_t battery_chr_val_handle;
 /* Initializes the module (creates simulation timer, resets states). */
 void battery_init(void);
 
-/* Access callback para a característica Battery Level (READ). */
+/* Access callback for the Battery Level characteristic (READ). */
 int battery_chr_access(uint16_t conn_handle,
                        uint16_t attr_handle,
                        struct ble_gatt_access_ctxt *ctxt,

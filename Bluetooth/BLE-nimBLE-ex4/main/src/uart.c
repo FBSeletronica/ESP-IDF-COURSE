@@ -40,7 +40,7 @@ static inline void str_up(char *s) { for (; *s; ++s) *s = (char)toupper((unsigne
 /* Send data via notification (TX characteristic) */
 int uart_notify(const void *data, uint16_t len) {
     if (!s_tx_notify_enabled || s_conn_handle == BLE_HS_CONN_HANDLE_NONE) {
-        return BLE_HS_EBUSY; /* sem assinante */
+        return BLE_HS_EBUSY; /* no subscriber */
     }
     struct os_mbuf *om = ble_hs_mbuf_from_flat(data, len);
     if (!om) return BLE_HS_ENOMEM;

@@ -15,7 +15,7 @@
 extern "C" {
 #endif
 
-/* Callbacks de registro/subscribe e inicialização do catálogo GATT */
+/* Registration/subscribe callbacks and initialization of the GATT table */
 void gatt_svr_register_cb(struct ble_gatt_register_ctxt *ctxt, void *arg);
 void gatt_svr_subscribe_cb(struct ble_gap_event *event);
 int  gatt_svc_init(void);

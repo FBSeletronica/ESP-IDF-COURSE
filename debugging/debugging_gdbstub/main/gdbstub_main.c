@@ -1,4 +1,4 @@
-//Exemplo 1
+//Example 1
 /*
 #include "esp_log.h"
 #include "freertos/FreeRTOS.h"
@@ -9,7 +9,7 @@ static const char *TAG = "GDB_Exemplo";
 void funcao_com_erro() {
     ESP_LOGI(TAG, "Entrando na função com erro...");
     int *ponteiro_nulo = NULL;
-    *ponteiro_nulo = 42;  // Causa um erro fatal
+    *ponteiro_nulo = 42;  // Causes a fatal error
 }
 
 void tarefa_principal(void *pvParameters) {
@@ -25,7 +25,7 @@ void app_main() {
 
 */
 
-//Exemplo 2
+//Example 2
 
 #include "freertos/FreeRTOS.h"
 #include "freertos/task.h"

@@ -1,7 +1,7 @@
 /*
-Esse é um componente simples para demonstrar o uso de componentes no ESP32.
+This is a simple component that shows how to use components on the ESP32.
 
-Esse componente é usado para controlar relés de uma forma mais abstraída.
+This component controls relays in a more abstract way.
 
 Autor: Fábio Souza
 Data: 28/06/2023
@@ -19,22 +19,22 @@ Data: 28/06/2023
 #ifndef RELAY_H
 #define RELAY_H
 
-// Estrutura para armazenar as características do relé
+// Structure that stores the data of the relay
 typedef struct {
-    int pin;        // Pino do relé
-    int state;      // Estado do relé (ligado ou desligado)
+    int pin;        // Relay pin
+    int state;      // Relay state (on or off)
 } Relay;
 
-// Função de inicialização do componente relé
+// Initializes the relay component
 void relay_init(Relay *relay, int pin);
 
-// Função para ligar o relé
+// Turns on the relay
 void relay_turn_on(Relay *relay);
 
-// Função para desligar o relé
+// Turns off the relay
 void relay_turn_off(Relay *relay);
 
-// Função para obter o status do relé
+// Gets the relay state
 int relay_get_status(Relay *relay);
 
 #endif

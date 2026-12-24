@@ -1,4 +1,4 @@
-## DHT11 - Temperature and Humidity Sensor
+## Debugging with ESP-PROG, OpenOCD and GDB
 
 **Board:** Franzininho WiFi LAB01 (ESP32-S2)  
 **ESP-IDF:** builds with 6.1 and 5.5
@@ -14,7 +14,7 @@ When switching ESP-IDF versions, delete the `build` folder and the `sdkconfig` a
 
 ### About
 
-This example shows how to read the temperature and humidity from the DHT11 sensor
+This example shows how to debug a program with the ESP-PROG, OpenOCD and GDB: breakpoints, step by step and variables. The program used is the DHT11 example, which shows how to read the temperature and humidity from the DHT11 sensor
 and display the data on the OLED display
 
 Components Repositories: 

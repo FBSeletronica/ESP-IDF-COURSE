@@ -54,7 +54,7 @@ static void on_stack_sync(void) {
 }
 
 static void nimble_host_config_init(void) {
-    /* Callbacks do host */
+    /* Host callbacks */
     ble_hs_cfg.reset_cb          = on_stack_reset;           // Reset callback
     ble_hs_cfg.sync_cb           = on_stack_sync;            // Sync callback
     ble_hs_cfg.gatts_register_cb = gatt_svr_register_cb;     // GATT registration

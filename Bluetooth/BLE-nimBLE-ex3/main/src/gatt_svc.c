@@ -4,7 +4,7 @@
  * SPDX-License-Identifier: Unlicense OR CC0-1.0
  */
 
-/* Includes (catálogo GATT + módulos) */
+/* Includes (GATT table + modules) */
 #include "gatt_svc.h"
 #include "common.h"
 
@@ -16,12 +16,12 @@
 #include "host/ble_hs.h"
 #include "host/ble_uuid.h"        /* ble_uuid_to_str */
 
-/* TAG padrão (caso não venha de common.h) */
+/* Default TAG (if it does not come from common.h) */
 #ifndef TAG
 #define TAG "gatt_svc"
 #endif
 
-/* ---------------------- Catálogo GATT ---------------------- */
+/* ---------------------- GATT Table ---------------------- */
 static const struct ble_gatt_svc_def gatt_svr_svcs[] = {
     /* Heart Rate (0x180D) */
     {
@@ -30,8 +30,8 @@ static const struct ble_gatt_svc_def gatt_svr_svcs[] = {
     .characteristics = (struct ble_gatt_chr_def[]) {
         {
         .uuid       = BLE_UUID16_DECLARE(0x2A37),   // Heart Rate Measurement
-        .access_cb  = heart_rate_chr_access,        // ok manter (ou NULL se não quiser READ)
-        .flags      = BLE_GATT_CHR_F_READ | BLE_GATT_CHR_F_NOTIFY,        // (ou BLE_GATT_CHR_F_READ | BLE_GATT_CHR_F_NOTIFY)
+        .access_cb  = heart_rate_chr_access,        // keep it (or NULL if READ is not needed)
+        .flags      = BLE_GATT_CHR_F_READ | BLE_GATT_CHR_F_NOTIFY,        // (or BLE_GATT_CHR_F_READ | BLE_GATT_CHR_F_NOTIFY)
         .val_handle = &heart_rate_chr_val_handle,
         },
         { 0 }
@@ -46,9 +46,9 @@ static const struct ble_gatt_svc_def gatt_svr_svcs[] = {
             {
                 .uuid = BLE_UUID128_DECLARE(0x23,0xd1,0xbc,0xea,0x5f,0x78,0x23,0x15,
                                             0xde,0xef,0x12,0x12,0x25,0x15,0x00,0x00),
-                .access_cb  = led_chr_access,               // em led.c
-                .flags      = BLE_GATT_CHR_F_WRITE,         // acrescente READ se quiser ler estado
-                .val_handle = &led_chr_val_handle,          // exportado por led.c
+                .access_cb  = led_chr_access,               // in led.c
+                .flags      = BLE_GATT_CHR_F_WRITE,         // add READ to read the state
+                .val_handle = &led_chr_val_handle,          // exported by led.c
             },
             { 0 }
         },
@@ -61,18 +61,18 @@ static const struct ble_gatt_svc_def gatt_svr_svcs[] = {
         .characteristics = (struct ble_gatt_chr_def[]) {
             {
                 .uuid       = BLE_UUID16_DECLARE(0x2A19),   // Battery Level
-                .access_cb  = battery_chr_access,           // em battery.c
+                .access_cb  = battery_chr_access,           // in battery.c
                 .flags      = BLE_GATT_CHR_F_READ | BLE_GATT_CHR_F_NOTIFY,
-                .val_handle = &battery_chr_val_handle,      // exportado por battery.c
+                .val_handle = &battery_chr_val_handle,      // exported by battery.c
             },
             { 0 }
         },
     },
 
-    { 0 } // fim dos serviços
+    { 0 } // end of the services
 };
 
-/* ----------------- Callback de registro (log) -------------- */
+/* ----------------- Registration callback (log) -------------- */
 void gatt_svr_register_cb(struct ble_gatt_register_ctxt *ctxt, void *arg)
 {
     (void)arg;
@@ -103,7 +103,7 @@ void gatt_svr_register_cb(struct ble_gatt_register_ctxt *ctxt, void *arg)
     }
 }
 
-/* -------------- Roteador de subscribe (notify/indicate) ----- */
+/* -------------- Subscribe router (notify/indicate) ----- */
 void gatt_svr_subscribe_cb(struct ble_gap_event *event)
 {
     if (event->subscribe.conn_handle != BLE_HS_CONN_HANDLE_NONE) {
@@ -117,12 +117,12 @@ void gatt_svr_subscribe_cb(struct ble_gap_event *event)
     }
 
     if (event->subscribe.attr_handle == heart_rate_chr_val_handle) {
-        /* Heart Rate usa INDICATE */
+        /* Heart Rate uses INDICATE */
         heart_rate_on_subscribe(event->subscribe.conn_handle,
                                 event->subscribe.attr_handle,
                                 event->subscribe.cur_notify);
     } else if (event->subscribe.attr_handle == battery_chr_val_handle) {
-        /* Battery usa NOTIFY */
+        /* Battery uses NOTIFY */
         battery_on_subscribe(event->subscribe.conn_handle,
                              event->subscribe.attr_handle,
                              event->subscribe.cur_notify);
@@ -131,12 +131,12 @@ void gatt_svr_subscribe_cb(struct ble_gap_event *event)
     }
 }
 
-/* ----------------------- Inicialização ---------------------- */
+/* ----------------------- Initialization ---------------------- */
 int gatt_svc_init(void)
 {
     int rc;
 
-    /* Serviços padrão do GATT (Device Info, etc., se usados) */
+    /* Standard GATT services (Device Info, etc., if used) */
     ble_svc_gatt_init();
 
     rc = ble_gatts_count_cfg(gatt_svr_svcs);

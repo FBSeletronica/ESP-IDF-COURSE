@@ -1,6 +1,21 @@
 ## Task Notifications Example
 
-This example shows how to use direct task notifications to synchronize an ISR with a task.
+**Board:** Franzininho WiFi LAB01 (ESP32-S2)  
+**ESP-IDF:** builds with 6.1 and 5.5
+
+### How to use
+
+1. Run `idf.py build flash monitor`.
+2. Press the button on GPIO2. The LED on GPIO21 turns on for 5 seconds.
+
+Using another board? See [Using Another Board](../../README.md#using-another-board).
+
+When switching ESP-IDF versions, delete the `build` folder and the `sdkconfig` and `dependencies.lock` files before building. The board settings are restored from `sdkconfig.defaults`.
+
+### About
+
+This example shows how to use direct task notifications to synchronize an ISR with a task. A notification does the job of a binary semaphore without creating another object.
+
 This code is part of the course "Academia ESP32 Profissional" by Fábio Souza
 The course is available on https://cursos.embarcados.com.br/cursos/academia-esp32-profissional/
 

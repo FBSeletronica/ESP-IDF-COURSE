@@ -32,8 +32,8 @@
 #define TASK_1_BIT        ( 1 << 0 ) //1
 #define TASK_2_BIT        ( 1 << 1 ) //10
 
-TaskHandle_t xTask1,xTask2,xTask3;    /*hadle das tasks*/
-TimerHandle_t xTimer1,xTimer2; /*handle dos timers*/
+TaskHandle_t xTask1,xTask2,xTask3;    /*task handles*/
+TimerHandle_t xTimer1,xTimer2; /*timer handles*/
 
 /* create event group */
 EventGroupHandle_t xEvents;
@@ -116,7 +116,7 @@ void vTask3( void * pvParameters )
 }
 
 
-//callback do timer
+//timer callback
 void timer1_callback(TimerHandle_t pxTimer )
 {
   static int count = 0;                   
