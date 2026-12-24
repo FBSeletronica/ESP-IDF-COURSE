@@ -78,25 +78,25 @@ static void wifi_scan(void)
     wifi_init_config_t cfg = WIFI_INIT_CONFIG_DEFAULT();            // Init Wi-Fi config structure
     ESP_ERROR_CHECK(esp_wifi_init(&cfg));                           // Init Wi-Fi driver
 
-    uint16_t number = DEFAULT_SCAN_LIST_SIZE;                       // Number of APs found in scan
+    uint16_t number = DEFAULT_SCAN_LIST_SIZE;                       // In: size of the array. Out: number of APs stored in it
     wifi_ap_record_t ap_info[DEFAULT_SCAN_LIST_SIZE];               // Array to store APs found in scan
     uint16_t ap_count = 0;                                          // Number of APs found in scan
     memset(ap_info, 0, sizeof(ap_info));                            // Clear array
 
     wifi_scan_config_t wifi_scan_config = {                         // Set scan method
         .show_hidden = true,
-        .channel = 11,
+        .channel = 0,                                               // 0 = all channels. Set 1 to 13 to scan a single one
     };                                                          
 
     ESP_ERROR_CHECK(esp_wifi_set_mode(WIFI_MODE_STA));               // Set Wi-Fi mode to station
     ESP_ERROR_CHECK(esp_wifi_start());                               // Start Wi-Fi
     ESP_ERROR_CHECK(esp_wifi_scan_start(&wifi_scan_config, true));                    // Start Wi-Fi scan
-    ESP_ERROR_CHECK(esp_wifi_scan_get_ap_records(&number, ap_info)); // Get number of APs found in scan
-    ESP_ERROR_CHECK(esp_wifi_scan_get_ap_num(&ap_count));               // Get APs found in scan
+    ESP_ERROR_CHECK(esp_wifi_scan_get_ap_num(&ap_count));            // Get number of APs found. Call it first: reading the records clears the list
+    ESP_ERROR_CHECK(esp_wifi_scan_get_ap_records(&number, ap_info)); // Get the APs found in scan
     ESP_LOGI(TAG, "Total APs scanned = %u", ap_count);                  // Print number of APs found in scan
 
     // Print APs found in scan
-    for (int i = 0; (i < DEFAULT_SCAN_LIST_SIZE) && (i < ap_count); i++) {          // Loop through APs found in scan
+    for (int i = 0; i < number; i++) {          // Loop through APs found in scan
         ESP_LOGI(TAG, "SSID \t%s", ap_info[i].ssid);                              // Print SSID
         ESP_LOGI(TAG, "RSSI \t%d", ap_info[i].rssi);                              // Print RSSI
         ESP_LOGI(TAG, "Authmode \t%s", getAuthModeName(ap_info[i].authmode));       // Print authentication mode
