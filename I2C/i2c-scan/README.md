@@ -14,7 +14,7 @@ When switching ESP-IDF versions, delete the `build` folder and the `sdkconfig` a
 
 ### About
 
-This example shows how to use the I2C peripheral to scan for I2C devices. The address of each device found is printed on the console.
+This example shows how to use the I2C peripheral to scan for I2C devices. The address of each device found is printed on the console. It uses the `driver/i2c_master.h` driver.
 
 This code is part of the course "Academia ESP32 Profissional" by Fábio Souza
 The course is available on https://cursos.embarcados.com.br/cursos/academia-esp32-profissional/
