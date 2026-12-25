@@ -9,7 +9,7 @@ https://cursos.embarcados.com.br/cursos/academia-esp32-profissional/
 
 The repository is organized as a collection of practical ESP-IDF examples for ESP32 development. The projects cover topics such as:
 
-- GPIO, ADC, DAC, PWM, UART, I2C, I2S, USB, and timers
+- GPIO, ADC, DAC, PWM, UART, I2C, SPI, I2S, USB, and timers
 - Wi-Fi, MQTT, REST APIs, and ESP-NOW
 - FreeRTOS tasks, queues, semaphores, notifications, and software timers
 - Memory management, NVS, SPIFFS, LittleFS, and embedded files
@@ -22,7 +22,7 @@ Each project folder contains its own `README.md` with a short explanation of the
 
 Most examples are grouped by topic. Some of the main directories are:
 
-- `ADC`, `DAC`, `GPIO`, `PWM`, `UART`, `I2C`, `I2S`, `USB`
+- `ADC`, `DAC`, `GPIO`, `PWM`, `UART`, `I2C`, `SPI`, `I2S`, `USB`
 - `WIFI`, `MQTT`, `RESTful_API`, `ESP-NOW`, `Bluetooth`
 - `FreeRTOS`, `Memory`, `SLEEP`, `security`, `debugging`
 - `Sensores`, `component-registry`, `extern-components`
