@@ -29,6 +29,14 @@ Most examples are grouped by topic. Some of the main directories are:
 
 There are also standalone examples and templates for common development workflows.
 
+## Related Repositories
+
+These parts of the course have their own repositories:
+
+- [ESP-RAINMAKER-COURSE](https://github.com/FBSeletronica/ESP-RAINMAKER-COURSE): ESP RainMaker examples
+- [ESP-IDF_OTA](https://github.com/FBSeletronica/ESP-IDF_OTA): OTA updates, rollback, and delta OTA
+- [respostas-desafios-academia-esp32](https://github.com/FBSeletronica/respostas-desafios-academia-esp32): solutions for the course challenges
+
 ## How To Use
 
 1. Install and configure ESP-IDF on your machine. The course uses ESP-IDF 6.1 (see [ESP-IDF Version](#esp-idf-version)).
