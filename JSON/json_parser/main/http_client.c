@@ -2,6 +2,7 @@
 #include "http_client.h"
 #include "esp_log.h"
 #include "esp_http_client.h"
+#include "esp_crt_bundle.h"          //root certificates used by HTTPS
 
 extern SemaphoreHandle_t wifi_semaphore;    //semaphore for wifi connection sincronization http client
 
@@ -62,7 +63,8 @@ esp_err_t http_client_request(const char *url, char *response, const int len)
     s_len = len;
     esp_http_client_config_t config = {
         .url = url,
-        .event_handler = _http_event_handle
+        .event_handler = _http_event_handle,
+        .crt_bundle_attach = esp_crt_bundle_attach     //checks the server with the ESP-IDF root certificates
     };
     esp_http_client_handle_t client = esp_http_client_init(&config);
     esp_err_t err = esp_http_client_perform(client);

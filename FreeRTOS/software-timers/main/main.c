@@ -24,7 +24,7 @@
 
 //pin mapping
 #define LED1_PIN 21          //GPIO21
-#define LED2_PIN 14          //GPIO33
+#define LED2_PIN 14          //GPIO14
 #define BUTTON1_PIN 2        //GPIO2
 
 TaskHandle_t xTask1;           /*task1 handle*/

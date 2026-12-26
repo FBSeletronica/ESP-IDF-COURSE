@@ -5,5 +5,12 @@ menu "MQTT Configuration"
         default "mqtt://mqtt.eclipseprojects.io"
         help
             URL of the broker to connect to
+
+    config MQTT_BASE_TOPIC
+        string "Base topic"
+        default "academia-esp32/my-name"
+        help
+            Beginning of all the topics of this device. Choose one that only you use,
+            because the broker is public.
           
 endmenu
