@@ -1,0 +1,41 @@
+menu "Blink Configuration"
+
+    config BLINK_GPIO
+        int "LED GPIO"
+        range 0 48
+        default 21 if IDF_TARGET_ESP32S2
+        default 2
+        help
+            GPIO connected to the LED. On the Franzininho WiFi LAB01,
+            the LEDs are on GPIO21 and GPIO33.
+
+    config BLINK_PERIOD_MS
+        int "Period in milliseconds"
+        range 100 10000
+        default 1000
+        help
+            Time of a complete cycle: LED on and LED off.
+
+    choice BLINK_ACTIVE_LEVEL
+        prompt "LED active level"
+        default BLINK_ACTIVE_HIGH
+        help
+            Level that turns the LED on. It depends on the circuit.
+
+        config BLINK_ACTIVE_HIGH
+            bool "High"
+
+        config BLINK_ACTIVE_LOW
+            bool "Low"
+    endchoice
+
+    config BLINK_LOG
+        bool "Show the LED state in the log"
+        default y
+
+    config BLINK_LOG_TAG
+        string "Log tag"
+        depends on BLINK_LOG
+        default "BLINK"
+
+endmenu

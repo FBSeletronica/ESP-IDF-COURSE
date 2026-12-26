@@ -1,0 +1,7 @@
+dependencies:
+  espressif/mdns: "^1.0.3"
+  # Used only with ESP-IDF 6 or newer. In 5.x, cJSON is already part of ESP-IDF.
+  espressif/cjson:
+    version: "^1.7.19"
+    rules:
+      - if: "idf_version >=6.0"

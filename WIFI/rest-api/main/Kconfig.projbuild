@@ -1,0 +1,16 @@
+menu "Example Configuration"
+
+    config ESP_WIFI_SSID
+        string "WiFi SSID"
+        default "myssid"
+
+    config ESP_WIFI_PASSWORD
+        string "WiFi Password"
+        default "mypassword"
+
+    config LED_GPIO
+        int "LED GPIO"
+        range 0 48
+        default 21 if IDF_TARGET_ESP32S2
+        default 2
+endmenu
