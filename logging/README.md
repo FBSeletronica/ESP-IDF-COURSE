@@ -15,6 +15,8 @@ When switching ESP-IDF versions, delete the `build` folder and the `sdkconfig` a
 
 This example demonstrates how to use the `esp_log.h` library to print messages with different severity levels: error, warning, info, debug and verbose. It also shows how to change the level at runtime with `esp_log_level_set`.
 
+The debug and verbose messages only appear when the maximum level is high enough, because the messages above it are not compiled. This example uses Verbose, set in menuconfig in Component config > Log > Log Level.
+
 This code is part of the course "Academia ESP32 Profissional" by Fábio Souza
 The course is available on https://cursos.embarcados.com.br/cursos/academia-esp32-profissional/
 
