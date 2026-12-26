@@ -88,7 +88,7 @@ void app_main(void)
 
     //config mqtt client
     esp_mqtt_client_config_t esp_mqtt_client_config = {
-        .broker.address.uri = "mqtt://mqtt.eclipseprojects.io", //mqtt broker url
+        .broker.address.uri = "mqtt://broker.hivemq.com", //mqtt broker url
         .broker.address.port = 1883,                            //mqtt broker port
         };
     client = esp_mqtt_client_init(&esp_mqtt_client_config);                             //initialize mqtt client
