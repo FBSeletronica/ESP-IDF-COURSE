@@ -1,0 +1,19 @@
+menu "Example Configuration"
+
+    config WS2812_GPIO
+        int "Data GPIO"
+        range 0 48
+        default 16
+
+    config WS2812_COUNT
+        int "Number of LEDs"
+        range 1 300
+        default 8
+
+    config WS2812_BRIGHTNESS
+        int "Brightness (%)"
+        range 1 100
+        default 10
+        help
+            At 100%, each LED can use up to 60 mA.
+endmenu

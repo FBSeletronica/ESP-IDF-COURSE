@@ -1,0 +1,9 @@
+menu "Example Configuration"
+
+    config PROV_POP
+        string "Proof of possession"
+        default "abcd1234"
+        help
+            Code that proves that the user has the board. The app gets it from the QR code.
+            In a product, use a different code for each board.
+endmenu
