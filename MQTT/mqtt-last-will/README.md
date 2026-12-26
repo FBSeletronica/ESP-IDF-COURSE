@@ -5,7 +5,7 @@
 
 ### How to use
 
-1. Run `idf.py menuconfig` and set the network in *WiFi Configuration* and the broker in *MQTT Configuration*.
+1. Run `idf.py menuconfig` and set the network in *WiFi Configuration* and, in *MQTT Configuration*, the broker and a base topic that only you use.
 2. Run `idf.py build flash monitor`.
 
 With ESP-IDF 6, the first build downloads the MQTT component and needs an internet connection.
@@ -17,6 +17,8 @@ When switching ESP-IDF versions, delete the `build` folder and the `sdkconfig` a
 ### About
 
 This example shows how to use MQTT Last Will and Testament (LWT) feature.
+
+With the base topic `academia-esp32/my-name`, the device publishes to `academia-esp32/my-name/status`. To see the Last Will, subscribe to this topic in an MQTT client and turn off the board: the broker publishes `Offline`.
 
 This code is part of the course "Academia ESP32 Profissional" by Fábio Souza
 The course is available on https://cursos.embarcados.com.br/cursos/academia-esp32-profissional/

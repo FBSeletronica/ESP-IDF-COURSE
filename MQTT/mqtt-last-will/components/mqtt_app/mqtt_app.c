@@ -29,7 +29,7 @@ static void mqtt_event_handler(void *event_handler_arg,esp_event_base_t event_ba
     case MQTT_EVENT_CONNECTED:
         ESP_LOGI(TAG, "MQTT_EVENT_CONNECTED");
         xEventGroupSetBits(status_mqtt_event_group, MQTT_CONNECTED);
-        mqtt_app_publish("asdfg/status","Online",1,0);                  //publish message "Online" to topic "esp32/status" with qos 0 and retain 0
+        mqtt_app_publish(MQTT_TOPIC("status"),"Online",1,0);   //publish message "Online" to topic "status" with qos 1 and retain 0
         break;
     case MQTT_EVENT_DISCONNECTED:
         ESP_LOGI(TAG, "MQTT_EVENT_DISCONNECTED");
@@ -81,7 +81,7 @@ void mqtt_app_start(void)
         .broker.address.uri = CONFIG_BROKER_URL, //mqtt broker url
         .broker.address.port = 1883,                            //mqtt broker port
         .session.last_will = {
-            .topic = "asdfg/status",
+            .topic = MQTT_TOPIC("status"),
             .msg = "Offline",
             .msg_len = strlen("Offline"),
             .qos = 1,
@@ -90,7 +90,7 @@ void mqtt_app_start(void)
     client = esp_mqtt_client_init(&esp_mqtt_client_config);                             //initialize mqtt client
     esp_mqtt_client_register_event(client, ESP_EVENT_ANY_ID, mqtt_event_handler, NULL); //register callback function
     esp_mqtt_client_start(client);                                                      //start mqtt client 
-    mqtt_app_publish("asdfg/status","Online",1,0);                                      //publish message "Online" to topic "esp32/status" with qos 0 and retain 0
+    mqtt_app_publish(MQTT_TOPIC("status"),"Online",1,0);   //publish message "Online" to topic "status" with qos 1 and retain 0
 }
 void mqtt_app_subscribe(char *topic,int qos)
 {

@@ -35,6 +35,7 @@
 
 //http client includes
 #include "esp_http_client.h"
+#include "esp_crt_bundle.h"          //root certificates used by HTTPS
 
 //tag for logging
 static const char *TAG = "WIFI Example";
@@ -82,8 +83,9 @@ esp_err_t _http_event_handle(esp_http_client_event_t *evt)
 void http_client_request()
 {
     esp_http_client_config_t config = {
-    .url = "http://api.openweathermap.org/data/2.5/weather?q=Campinas,BR&APPID=" CONFIG_OPENWEATHER_API_KEY,
+    .url = "https://api.openweathermap.org/data/2.5/weather?q=Campinas,BR&APPID=" CONFIG_OPENWEATHER_API_KEY,
     .event_handler = _http_event_handle,
+    .crt_bundle_attach = esp_crt_bundle_attach,     //checks the server with the ESP-IDF root certificates
     };
     esp_http_client_handle_t client = esp_http_client_init(&config);
     esp_err_t err = esp_http_client_perform(client);

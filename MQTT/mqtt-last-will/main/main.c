@@ -47,8 +47,8 @@ void app_main(void)
     mqtt_app_start();                                                   //start mqtt client 
     ESP_LOGI(TAG, "MQTT iniciado...");                                  //log mqtt started
 
-    mqtt_app_subscribe("asdfg/led1",0);                                 //subscribe to topic esp32/led with qos 0
-    mqtt_app_subscribe("asdfg/led2",0);                                 //subscribe to topic esp32/led2 with qos 0
+    mqtt_app_subscribe(MQTT_TOPIC("led1"),0);   //subscribe to topic "led1" with qos 0
+    mqtt_app_subscribe(MQTT_TOPIC("led2"),0);   //subscribe to topic "led2" with qos 0
 
     while(1)
     {
@@ -58,7 +58,7 @@ void app_main(void)
         sprintf(temperature_str,"%d",temperature);                          //convert temperature to string
         if(mqtt_is_connected())                                             //if mqtt is connected
         {
-            mqtt_app_publish("asdfg/temperature",temperature_str,1,1);      //publish message "25" to topic "esp32/temperature" with qos 0 and retain 0
+            mqtt_app_publish(MQTT_TOPIC("temperature"),temperature_str,1,1);   //publish the temperature with qos 1 and retain 1
             ESP_LOGI(TAG, "Temperatura: %d",temperature);                   //log temperature
         }
        vTaskDelay(10000 / portTICK_PERIOD_MS);                             //delay 1s
@@ -66,6 +66,6 @@ void app_main(void)
        if(i++ == 3) break;
     }   
 
-    mqtt_app_publish("asdfg/status","Stopped",0,0);                        //unsubscribe from topic esp32/led
+    mqtt_app_publish(MQTT_TOPIC("status"),"Stopped",0,0);   //publish message "Stopped" to topic "status"
     mqtt_app_stop();                                                      //stop mqtt client                                  
 }

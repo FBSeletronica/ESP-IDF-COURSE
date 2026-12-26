@@ -52,5 +52,5 @@ void app_main(void)
 
     ESP_LOGI(TAG, "ESP_WIFI_MODE_STA");                                       //log wifi mode
     wifi_init_sta();                                                          //initialize wifi
-    xTaskCreate(&http_client_task, "http_client_task", 4096, NULL, 5, NULL);  //create http client task
+    xTaskCreate(&http_client_task, "http_client_task", 8192, NULL, 5, NULL);  //create http client task (HTTPS needs a larger stack)
 }
