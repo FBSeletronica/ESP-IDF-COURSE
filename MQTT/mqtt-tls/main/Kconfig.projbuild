@@ -1,0 +1,22 @@
+menu "Example Configuration"
+
+    config ESP_WIFI_SSID
+        string "WiFi SSID"
+        default "myssid"
+
+    config ESP_WIFI_PASSWORD
+        string "WiFi Password"
+        default "mypassword"
+
+    config BROKER_URL
+        string "Broker URL"
+        default "mqtts://test.mosquitto.org:8886"
+        help
+            mqtts:// uses TLS. mqtt:// does not.
+
+    config BASE_TOPIC
+        string "Base topic"
+        default "franzininho/change-me"
+        help
+            The broker is public. Use a topic of your own.
+endmenu

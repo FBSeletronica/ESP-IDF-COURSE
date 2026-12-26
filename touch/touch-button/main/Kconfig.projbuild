@@ -1,0 +1,11 @@
+menu "Example Configuration"
+
+    config TOUCH_THRESHOLD_PERCENT
+        int "Touch threshold (% of the reading without touch)"
+        range 1 90
+        default 20 if IDF_TARGET_ESP32
+        default 10
+        help
+            How much the reading must change to count as a touch.
+            A lower value is more sensitive, but also more subject to noise.
+endmenu

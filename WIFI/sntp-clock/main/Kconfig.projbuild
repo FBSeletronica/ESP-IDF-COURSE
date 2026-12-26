@@ -1,0 +1,23 @@
+menu "Example Configuration"
+
+    config ESP_WIFI_SSID
+        string "WiFi SSID"
+        default "myssid"
+
+    config ESP_WIFI_PASSWORD
+        string "WiFi Password"
+        default "mypassword"
+
+    config NTP_SERVER
+        string "NTP server"
+        default "pool.ntp.org"
+        help
+            In Brazil, you can also use a.st1.ntp.br
+
+    config TIME_ZONE
+        string "Time zone (POSIX format)"
+        default "<-03>3"
+        help
+            <-03>3 is the time of Brasilia. The sign is inverted:
+            UTC-3 is written as 3.
+endmenu
