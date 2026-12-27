@@ -112,7 +112,11 @@ void app_main(void) {
     }
 
     static Relay s_relay;
-    const int RELAY_PIN = 10; // or CONFIG_RELAY_GPIO
+#if CONFIG_IDF_TARGET_ESP32
+    const int RELAY_PIN = 4;  // on the ESP32, GPIO6 to GPIO11 are connected to the flash
+#else
+    const int RELAY_PIN = 10;
+#endif
     relay_init(&s_relay, RELAY_PIN, RELAY_NO, 0); // NO, initially OFF
 
     /* Init services */

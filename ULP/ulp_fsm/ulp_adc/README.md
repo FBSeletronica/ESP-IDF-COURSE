@@ -5,9 +5,9 @@
 
 This example demonstrates how to use the ULP coprocessor to poll ADC in deep sleep.
 
-ULP program periodically measures the input voltage on ADC_CHANNEL_6 (GPIO34 on ESP32, GPIO7 on ESP32-S3). The voltage is compared to two thresholds. If the voltage is less than the low threshold, or higher than the high threshold, ULP wakes up the system.
+ULP program periodically measures the input voltage on ADC_CHANNEL_0 (GPIO36 on ESP32, GPIO1 on ESP32-S3). The voltage is compared to two thresholds. If the voltage is less than the low threshold, or higher than the high threshold, ULP wakes up the system.
 
-By default, thresholds are set to 1.35V and 1.75V, approximately.
+The thresholds are ADC readings, set in `main/ulp/example_config.h`: 1500 and 2000, which are 1.35V and 1.75V, approximately.
 
 GPIO15 is connected to ground to supress output from ROM bootloader.
 
