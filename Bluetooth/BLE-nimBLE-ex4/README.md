@@ -23,7 +23,7 @@ This example creates a GATT server with:
  - Uses NimBLE stack on ESP32
  - Simulates heart rate and battery level
  - Controls an LED via a writable characteristic
- - Controls a relay on GPIO10 with the Nordic UART Service (NUS)
+ - Controls a relay on GPIO10 (GPIO4 on the ESP32) with the Nordic UART Service (NUS)
 
 It is based on example 3. What is new here is the UART service, which receives commands from the client to control the relay, using the `fbseletronica/relay` component.
 

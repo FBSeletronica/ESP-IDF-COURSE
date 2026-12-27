@@ -11,6 +11,6 @@
 #define EXAMPLE_ADC_ATTEN       3 // ADC_ATTEN_DB_12
 #define EXAMPLE_ADC_WIDTH       0 // ADC_BITWIDTH_DEFAULT
 
-/* Set low and high thresholds */
-#define EXAMPLE_ADC_LOW_TRESHOLD    2000
-#define EXAMPLE_ADC_HIGH_TRESHOLD   7600
+/* Set low and high thresholds, approx. 1.35V - 1.75V */
+#define EXAMPLE_ADC_LOW_TRESHOLD    1500
+#define EXAMPLE_ADC_HIGH_TRESHOLD   2000
