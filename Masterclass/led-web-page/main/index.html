@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ESP32 LED</title>
+<style>
+  body { font-family: sans-serif; text-align: center; margin: 0; padding: 48px 24px; background: #f4f5f7; color: #1c2430; }
+  #lamp { width: 120px; height: 120px; margin: 32px auto; border-radius: 50%; background: #c3c9d2; }
+  #lamp.on { background: #ffc531; box-shadow: 0 0 48px #ffc531; }
+  button { width: 100%; max-width: 320px; padding: 20px; margin: 8px 0; border: 0; border-radius: 12px; font-size: 20px; color: #fff; background: #1c5fd4; }
+  button.off { background: #4a5462; }
+</style>
+</head>
+<body>
+  <h1>ESP32 LED</h1>
+  <div id="lamp"></div>
+  <p id="status">Connecting...</p>
+  <button onclick="send('POST', '/led/on')">Turn on</button><br>
+  <button class="off" onclick="send('POST', '/led/off')">Turn off</button>
+<script>
+  // The board always answers with the LED state: "on" or "off"
+  async function send(method, path) {
+    const status = document.getElementById('status');
+    try {
+      const answer = await fetch(path, { method: method });
+      if (!answer.ok) throw new Error(answer.status);
+      const state = await answer.text();
+      document.getElementById('lamp').className = state;
+      status.textContent = 'The LED is ' + state;
+    } catch (error) {
+      status.textContent = 'No answer from the board. Check the Wi-Fi connection.';
+    }
+  }
+  send('GET', '/led');
+</script>
+</body>
+</html>

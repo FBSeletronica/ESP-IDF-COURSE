@@ -1,0 +1,21 @@
+menu "Example Configuration"
+
+    config AP_SSID
+        string "Wi-Fi network name"
+        default "ESP32-Masterclass"
+        help
+            Name of the network created by the board, up to 31 characters.
+
+    config AP_PASSWORD
+        string "Wi-Fi network password"
+        default "esp32led"
+        help
+            Password of the network created by the board, from 8 to 63 characters.
+
+    config LED_GPIO
+        int "LED GPIO"
+        range 0 48
+        default 2 if IDF_TARGET_ESP32
+        default 21 if IDF_TARGET_ESP32S2
+        default 10
+endmenu
