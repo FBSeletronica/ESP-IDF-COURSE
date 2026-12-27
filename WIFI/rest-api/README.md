@@ -33,7 +33,7 @@ When switching ESP-IDF versions, delete the `build` folder and the `sdkconfig` a
 
 ### About
 
-This example creates an HTTP server with a small REST API and uses mDNS, so the board has a name in the local network. For a web page stored in the flash, see [RESTful_API](../../RESTful_API).
+This example creates an HTTP server with a small REST API and uses mDNS, so the board has a name in the local network. For a web page made with Vue and stored in the flash, see the [restful_server](https://github.com/espressif/esp-idf/tree/v6.1/examples/protocols/http_server/restful_server) example of ESP-IDF.
 
 This code is part of the course "Academia ESP32 Profissional" by Fábio Souza
 The course is available on https://cursos.embarcados.com.br/cursos/academia-esp32-profissional/

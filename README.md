@@ -23,7 +23,7 @@ Each project folder contains its own `README.md` with a short explanation of the
 Most examples are grouped by topic. Some of the main directories are:
 
 - `ADC`, `DAC`, `GPIO`, `PWM`, `UART`, `I2C`, `SPI`, `I2S`, `USB`
-- `WIFI`, `MQTT`, `RESTful_API`, `ESP-NOW`, `Bluetooth`
+- `WIFI`, `MQTT`, `ESP-NOW`, `Bluetooth`
 - `FreeRTOS`, `Memory`, `SLEEP`, `security`, `debugging`
 - `Sensores`, `component-registry`, `extern-components`
 
